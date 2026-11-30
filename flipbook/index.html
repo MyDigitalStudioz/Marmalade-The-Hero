@@ -13609,11 +13609,11 @@
       return out;
     }
     var CATALOG = [
-      { id: "builtin", title: BOOK.title, cover: BOOK.pages[0], source: "built-in", pages: null, textBaked: true,
+      { id: "builtin", hidden: true, title: BOOK.title, cover: BOOK.pages[0], source: "built-in", pages: null, textBaked: true,
         text: [],
         info: { author: "Carol", format: "Square (1:1)", status: "mockup — Rev. 1 + GPT covers", links: [],
           about: "Marmalade \u2014 The Hero \u2014 Carol\u2019s rhyming poem as a picture book. MOCKUP edition: Lois\u2019s Rev. 1 paragraph images (placeholder only) composed with the poem text, all 15 spreads. Marmalade, a charming orange cat, rescues the little grey Marmie\u2019s Misses in a horrific storm and, when she disappears, raises her quilt-coat son Friday himself."  } },
-      { id: "realbook", title: "Marmalade \u2014 The Hero \u2014 The Real Book", cover: "real-images/01-front-gpt.jpg", source: "built-in", textBaked: true,
+      { id: "realbook", hidden: true, title: "Marmalade \u2014 The Hero \u2014 The Real Book", cover: "real-images/01-front-gpt.jpg", source: "built-in", textBaked: true,
         pages: ["real-images/01-front-gpt.jpg", "real-images/02-flyleaf.jpg", "real-images/03-title.jpg", "real-images/s01l.jpg", "real-images/s01r.jpg", "real-images/s02l.jpg", "real-images/s02r.jpg", "real-images/s03l.jpg", "real-images/s03r.jpg", "real-images/s04l.jpg", "real-images/s04r.jpg", "real-images/s05l.jpg", "real-images/s05r.jpg", "real-images/s06l.jpg", "real-images/s06r.jpg", "real-images/s07l.jpg", "real-images/s07r.jpg", "real-images/s08l.jpg", "real-images/s08r.jpg", "real-images/s09l.jpg", "real-images/s09r.jpg", "real-images/s10l.jpg", "real-images/s10r.jpg", "real-images/s11l.jpg", "real-images/s11r.jpg", "real-images/s12l.jpg", "real-images/s12r.jpg", "real-images/s13l.jpg", "real-images/s13r.jpg", "real-images/s14l.jpg", "real-images/s14r.jpg", "real-images/s15l.jpg", "real-images/s15r.jpg", "real-images/09-back-gpt.jpg"],
         text: [],
         info: { author: "Carol", format: "Wide spreads (2:1) in a square reader", status: "REAL-1.1 \u2014 first pass complete, in review \u2014 spreads shown as true two-page spreads", links: [],
@@ -13850,11 +13850,19 @@
        sorted/filtered shelf. */
     var hiddenIds = [];
     try { var svHidden = JSON.parse(localStorage.getItem("marmalade-hidden-books") || "[]"); if (Array.isArray(svHidden)) hiddenIds = svHidden.filter(function (x) { return typeof x === "string"; }); } catch (err) { hiddenIds = []; }
+    /* Global hides live in the catalog itself (an entry with hidden: true
+       is off EVERY visitor's shelf). shownIds is this device's override:
+       restoring a globally hidden book in Shelf options adds it here, so
+       the book returns on this device only and stays hidden elsewhere. */
+    var shownIds = [];
+    try { var svShown = JSON.parse(localStorage.getItem("marmalade-shown-books") || "[]"); if (Array.isArray(svShown)) shownIds = svShown.filter(function (x) { return typeof x === "string"; }); } catch (err) { shownIds = []; }
     var shelfOrder = [];
     try { var svOrder = JSON.parse(localStorage.getItem("marmalade-shelf-order") || "[]"); if (Array.isArray(svOrder)) shelfOrder = svOrder.filter(function (x) { return typeof x === "string"; }); } catch (err) { shelfOrder = []; }
     var arrangeOn = false;
-    function isHiddenBook(id) { return hiddenIds.indexOf(id) >= 0; }
+    function isGloballyHiddenBook(id) { var e = null; try { e = findShelfEntry(id); } catch (err) {} return !!(e && e.hidden); }
+    function isHiddenBook(id) { if (hiddenIds.indexOf(id) >= 0) return true; if (shownIds.indexOf(id) >= 0) return false; return isGloballyHiddenBook(id); }
     function saveHiddenBooks() { try { localStorage.setItem("marmalade-hidden-books", JSON.stringify(hiddenIds)); } catch (err) {} }
+    function saveShownBooks() { try { localStorage.setItem("marmalade-shown-books", JSON.stringify(shownIds)); } catch (err) {} }
     function saveShelfOrder() { try { localStorage.setItem("marmalade-shelf-order", JSON.stringify(shelfOrder)); } catch (err) {} }
     function orderedShelfEntries() {
       var all = shelfEntries();
@@ -13868,13 +13876,17 @@
     function hideBuiltinBook(id) {
       if (!isCatalogId(id) || isHiddenBook(id)) return;
       hiddenIds.push(id);
+      shownIds = shownIds.filter(function (x) { return x !== id; });
       saveHiddenBooks();
+      saveShownBooks();
       syncShelfOptsUI();
       if (shelfIsOpen) buildShelf();
     }
     function restoreHiddenBook(id) {
       hiddenIds = hiddenIds.filter(function (x) { return x !== id; });
+      if (isGloballyHiddenBook(id) && shownIds.indexOf(id) < 0) shownIds.push(id);
       saveHiddenBooks();
+      saveShownBooks();
       syncShelfOptsUI();
       if (shelfIsOpen) buildShelf();
     }
@@ -13899,7 +13911,9 @@
       if (!box) return;
       box.innerHTML = "";
       var shown = 0;
-      hiddenIds.forEach(function (id) {
+      var listIds = hiddenIds.slice();
+      try { shelfEntries().forEach(function (e) { if (e && e.hidden && listIds.indexOf(e.id) < 0 && shownIds.indexOf(e.id) < 0) listIds.push(e.id); }); } catch (err) {}
+      listIds.forEach(function (id) {
         var e = null;
         try { e = findShelfEntry(id); } catch (err) {}
         if (!e || !isCatalogId(id)) return;
@@ -14779,7 +14793,7 @@
     function syncShelfFoot() {
       if (shelfFootStampEl) shelfFootStampEl.textContent = " \u00b7 v" + BUILD_ITERATION + " \u00b7 Build " + BUILD_STAMP;
       if (shelfFootCountEl) {
-        var n = shelfEntries().length;
+        var n = shelfEntries().filter(function (e) { return !isHiddenBook(e.id); }).length;
         shelfFootCountEl.textContent = n + (n === 1 ? " book" : " books");
       }
     }
