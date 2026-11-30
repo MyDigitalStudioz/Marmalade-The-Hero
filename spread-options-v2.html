@@ -4,8 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Marmalade — The Hero — Spread Review V2</title>
-<link rel="icon" href="flipbook/images/favicon.png">
-<meta name="description" content="Spread review pages for Marmalade — The Hero — flip through every spread outside the book, one tap to view it big. V2 carries Lois’s Rev. 1 mockup images for all 15 spreads (pages 1–30) — placeholder only, never style authority. The same images, composed with the poem text, form the mockup book on the bookshelf.">
+<meta name="description" content="Spread review pages for Marmalade — The Hero — every spread take and the whole cast on one page, gathered for spread-making.">
 <style>
   :root{
     --bg:#16120e; --bg2:#1e1811; --card:#262019; --card2:#2e2619;
@@ -18,7 +17,7 @@
     color:var(--ink);
     font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
     -webkit-font-smoothing:antialiased;
-    padding:0 16px 56px;
+    padding:0 16px 0;
   }
   .wrap{max-width:860px; margin:0 auto;}
   header{padding:26px 0 6px;}
@@ -37,7 +36,7 @@
   .topnav .ttl{flex:1; font-weight:700; font-size:16px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
   .topnav .ttl span{color:var(--muted); font-weight:600;}
   .iconbtn{
-    flex:none; width:42px; height:42px; border-radius:10px; cursor:pointer;
+    flex:none; width:44px; height:44px; border-radius:10px; cursor:pointer;
     display:flex; align-items:center; justify-content:center;
   }
   .iconbtn svg{width:22px; height:22px; display:block;}
@@ -51,27 +50,27 @@
     opacity:0; pointer-events:none; transition:opacity .25s ease;
   }
   #toTop.show{opacity:1; pointer-events:auto;}
-  .bar label{font-size:13px; letter-spacing:.14em; text-transform:uppercase; color:var(--muted); font-weight:700;}
   select{
     appearance:none; -webkit-appearance:none;
     flex:1 1 240px; min-width:0; max-width:100%;
     background:var(--card2); color:var(--ink);
     border:1px solid var(--gold-dim); border-radius:10px;
-    font-size:16px; font-weight:600; padding:10px 38px 10px 14px;
+    font-size:16px; font-weight:600; min-height:44px; padding:10px 38px 10px 14px;
     background-image:url("data:image/svg+xml;charset=utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23e8b34b' stroke-width='2'/%3E%3C/svg%3E");
     background-repeat:no-repeat; background-position:right 14px center;
   }
-  .bar a{
-    margin-left:auto; color:#16120e; background:var(--gold); text-decoration:none;
-    font-weight:700; font-size:15px; padding:10px 16px; border-radius:10px;
-  }
-  .hint{color:var(--muted); font-size:15px; margin:14px 2px 18px;}
+  .hint{color:var(--muted); font-size:15px; margin:14px 2px 18px; line-height:1.5;}
+  .hint a{color:var(--gold);}
+  .sechead{margin:30px 0 14px;}
+  .sechead h2{font-size:24px; font-weight:800; margin:6px 0 4px;}
   .card{
     background:var(--card); border:1px solid var(--line); border-radius:var(--radius);
     padding:18px; margin:0 0 18px;
   }
   .card h2{font-size:20px; font-weight:700; margin-bottom:12px;}
-  .card h2 .pg{color:var(--muted); font-weight:600;}
+  .card h2 .code{
+    color:var(--gold); font-weight:800; letter-spacing:.06em; margin-right:8px;
+  }
   .spread{
     position:relative; display:flex; border-radius:10px; overflow:hidden;
     background:#0d0a07; border:1px solid #000;
@@ -79,17 +78,188 @@
   .card .spread{cursor:zoom-in;}
   .page{position:relative; flex:none;}
   .page img{width:100%; height:auto; display:block;}
-  .spread.pair .page{width:50%;}
-  .spread.single .page{width:min(50%,340px); margin:0 auto;}
+  .spread.wide .page{width:100%;}
   .cap{color:var(--muted); font-size:15px; line-height:1.5; margin-top:12px;}
   .cap b{color:var(--ink);}
+  .card > .tag{margin-top:10px;}
   .tag{
-    display:inline-block; font-size:12px; font-weight:700; letter-spacing:.08em;
-    color:#16120e; background:var(--gold); border-radius:6px; padding:3px 9px;
-    margin-top:10px; text-transform:uppercase;
+    display:inline-block; font-size:12px; font-weight:700; letter-spacing:.05em;
+    color:#171512; background:#e8b34b; border-radius:10px; padding:6px 11px;
+    text-transform:uppercase; white-space:nowrap;
   }
-  footer{color:var(--muted); font-size:14px; text-align:center; margin-top:34px; line-height:1.6;}
-  footer a{color:var(--gold);}
+  /* Take switcher — a quiet row under a place plate; buttons never change
+     fill on hover (a stuck hover wash reads as a state on touch). */
+  .verrow{display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin-top:12px;}
+  .tspill{
+    display:inline-flex; align-items:center; gap:6px;
+    background:rgba(0,0,0,.45); border:1px solid rgba(216,190,140,.20);
+    border-radius:12px; padding:3px 6px;
+  }
+  .tsbtn{
+    flex:none; width:38px; height:38px; padding:0; border:0; cursor:pointer;
+    background:transparent; color:#f4f1ea; border-radius:50%;
+    font-size:20px; line-height:1; display:inline-flex; align-items:center; justify-content:center;
+    font-family:inherit; -webkit-tap-highlight-color:transparent;
+  }
+  .tsbtn:focus-visible{outline:2px solid var(--gold); outline-offset:2px;}
+  .codechip{
+    color:#f4f1ea; background:rgba(0,0,0,.38); border:1px solid rgba(0,0,0,.62);
+    box-shadow:inset 0 1px 3px rgba(0,0,0,.5); border-radius:10px;
+    padding:4px 9px; font-size:12px; font-weight:700; letter-spacing:.05em; white-space:nowrap;
+  }
+  .codechip.gold{color:#171512; background:#e8b34b; border-color:#e8b34b; box-shadow:none;}
+  .tscount{font-size:12px; color:#b9b2a4; white-space:nowrap; font-variant-numeric:tabular-nums;}
+  .spread img{transition:opacity .16s ease;}
+  .spread.fading img{opacity:0;}
+
+  /* ---------- Places groups ----------
+     The stages sit in two family panels — environments (E) first, then
+     rooms (R) — each on a whisper of its own warm tint: sage for the
+     outdoors, ember for indoors. */
+  .pgroup{
+    border:1px solid var(--line); border-radius:var(--radius);
+    padding:16px 16px 0; margin:0 0 22px;
+  }
+  .pgroup-spreads{background:rgba(227,179,65,.06); border-color:rgba(227,179,65,.30);}
+  .pgroup-env{background:rgba(150,158,110,.07); border-color:rgba(150,158,110,.28);}
+  .pgroup-rooms{background:rgba(203,120,86,.07); border-color:rgba(203,120,86,.28);}
+  .pgroup-h{
+    font-size:12px; letter-spacing:.22em; text-transform:uppercase;
+    color:var(--gold); font-weight:700; margin:0 2px 14px;
+  }
+
+  /* ---------- Cast flip cards ----------
+     Same flip family as the showcase Covers card: portrait on the front
+     face, full body on the back, tap to turn it over. The back face uses
+     the cast deck's treatment — ambient blurred fill behind the sharp
+     contained full body, flat warm ivory only as a loading fallback. */
+  .castgrid{
+    display:grid; grid-template-columns:repeat(auto-fill,minmax(158px,1fr));
+    gap:16px; margin-bottom:6px;
+  }
+  .flipcard{perspective:900px;}
+  .flipinner{
+    position:relative; aspect-ratio:1/1; cursor:pointer; border-radius:14px;
+    transform-style:preserve-3d; transition:transform .45s ease;
+  }
+  .flipinner:focus-visible{box-shadow:0 0 0 2px var(--gold); outline:none;}
+  .flipinner.flipped{transform:rotateY(180deg)}
+  .face{
+    position:absolute; inset:0; border-radius:14px; overflow:hidden;
+    border:1px solid var(--line); background:#fce0b8;
+    backface-visibility:hidden; -webkit-backface-visibility:hidden;
+  }
+  .face-back{transform:rotateY(180deg)}
+  /* Belt-and-braces face lock: some phone browsers ignore backface-visibility
+     and show the turned-away face mirrored (tag text reversed, a second badge
+     bleeding through). Visibility state follows the flip, swapping at the
+     edge-on midpoint, so the hidden face can never render. Reduced-motion
+     keeps its own opacity crossfade (no 3D turn, nothing to mirror). */
+  @media (prefers-reduced-motion: no-preference){
+    .face{transition:visibility 0s linear .225s}
+    .flipinner .face-front{visibility:visible}
+    .flipinner .face-back{visibility:hidden}
+    .flipinner.flipped .face-front{visibility:hidden}
+    .flipinner.flipped .face-back{visibility:visible}
+  }
+  .face img.main{width:100%; height:100%; display:block; object-fit:cover; -webkit-user-drag:none; user-select:none;}
+  .face-back img.fill{
+    position:absolute; inset:0; width:100%; height:100%; object-fit:cover;
+    filter:blur(24px) brightness(1.02); transform:scale(1.15);
+  }
+  .face-back img.sharp{
+    position:absolute; inset:0; width:100%; height:100%; object-fit:contain;
+    -webkit-user-drag:none; user-select:none;
+  }
+  .flipbadge{
+    position:absolute; right:8px; bottom:8px; z-index:2;
+    width:30px; height:30px; border-radius:50%; background:var(--gold);
+    display:flex; align-items:center; justify-content:center;
+    box-shadow:0 3px 10px rgba(0,0,0,.35);
+  }
+  .fname{font-weight:700; font-size:16.5px; margin-top:10px;}
+  .fcap{color:var(--muted); font-size:13.5px; line-height:1.45; margin-top:3px;}
+  body.hide-caps .flipcard .fcap{display:none;}
+  @media (prefers-reduced-motion: reduce){
+    .flipinner,.flipinner.flipped{transform:none; transition:none}
+    .face{backface-visibility:visible; -webkit-backface-visibility:visible; transition:opacity .25s ease}
+    .face-back{transform:none; opacity:0; pointer-events:none}
+    .flipinner.flipped .face-front{opacity:0}
+    .flipinner.flipped .face-back{opacity:1; pointer-events:auto}
+  }
+
+
+  /* ---------- Draft artwork deck ----------
+     The showcase Places deck, ported: sideways flip-through, center flat,
+     neighbors angled and dimmed, the locked deck arrows, frosted glass on
+     the active caption, neighbor captions ghost-proofed. One difference
+     from the showcase: Lois's illustrations keep their own shapes (no
+     fixed 3/2 crop \u2014 reference art stays whole), so each slide sizes
+     from its image and the stage height follows the active slide. */
+  .pdeck{--pw:min(600px,88vw);margin-top:6px;outline:none;border-radius:var(--radius)}
+  .pdeck:focus-visible{box-shadow:0 0 0 2px var(--gold)}
+  .pdeck-stage{position:relative;perspective:1200px;overflow:hidden;touch-action:pan-y;transition:height .45s ease}
+  .pdeck-slide{position:absolute;left:50%;top:50%;width:var(--pw);margin:0;background:var(--card);
+    border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;pointer-events:none;
+    transform:translate(-50%,-50%);opacity:0;visibility:hidden;z-index:1;
+    transition:transform .45s ease,opacity .45s ease,filter .45s ease,visibility 0s linear .45s}
+  .pdeck-slide img{width:100%;height:auto;display:block;-webkit-user-drag:none;user-select:none}
+  .pdeck-slide figcaption{padding:12px 18px 15px;transition:opacity .45s ease,filter .45s ease}
+  .pdeck-slide.is-center figcaption{background:linear-gradient(180deg,rgba(24,19,13,.88),rgba(16,12,8,.96));
+    -webkit-backdrop-filter:blur(18px) saturate(1.35);backdrop-filter:blur(18px) saturate(1.35);
+    border-top:1px solid rgba(243,239,230,.16);box-shadow:inset 0 1px 0 rgba(255,255,255,.08)}
+  .pdeck-slide.is-prev figcaption,.pdeck-slide.is-next figcaption{opacity:.08;filter:blur(2px)}
+  .pdeck-slide .pname{display:block;font-size:17px;font-weight:800;margin-bottom:3px}
+  .pdeck-slide .pcode{font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace;font-size:13px;font-weight:700;letter-spacing:.1em;color:var(--gold)}
+  .pdeck-slide .pcode::after{content:" \00B7";color:var(--muted);font-weight:400;margin:0 9px 0 7px}
+  .pdeck-slide .pblurb{display:block;font-size:13.5px;line-height:1.45;color:var(--muted)}
+  .pdeck-slide.is-center{opacity:1;visibility:visible;pointer-events:auto;z-index:3;filter:none;cursor:zoom-in;
+    transform:translate(-50%,-50%) rotateY(0deg) scale(1);
+    transition:transform .45s ease,opacity .45s ease,filter .45s ease,visibility 0s}
+  .pdeck-slide.is-prev{opacity:.78;visibility:visible;z-index:2;filter:brightness(.62);
+    transform:translate(calc(-50% - 60%),-50%) rotateY(30deg) scale(.84);
+    transition:transform .45s ease,opacity .45s ease,filter .45s ease,visibility 0s}
+  .pdeck-slide.is-next{opacity:.78;visibility:visible;z-index:2;filter:brightness(.62);
+    transform:translate(calc(-50% + 60%),-50%) rotateY(-30deg) scale(.84);
+    transition:transform .45s ease,opacity .45s ease,filter .45s ease,visibility 0s}
+  .deck-arrow{position:absolute;top:50%;transform:translateY(-50%);z-index:6;width:48px;height:48px;
+    border-radius:50%;border:1px solid rgba(227,179,65,.6);background:rgba(18,19,20,.6);
+    -webkit-backdrop-filter:blur(6px) saturate(1.2);backdrop-filter:blur(6px) saturate(1.2);
+    color:var(--gold);font-size:30px;line-height:1;cursor:pointer;font-family:inherit;opacity:1;
+    display:flex;align-items:center;justify-content:center;padding:0 0 5px;
+    -webkit-tap-highlight-color:transparent;transition:none}
+  .deck-arrow:hover,.deck-arrow:active{background:rgba(18,19,20,.6)}
+  .deck-arrow:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+  .deck-prev{left:8px}
+  .deck-next{right:8px}
+  .deck-bar{display:flex;align-items:center;justify-content:center;margin-top:8px}
+  .deck-count{font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace;font-size:12.5px;letter-spacing:.14em;color:var(--muted)}
+  .deck-taphint{text-align:center;color:var(--muted);font-size:13.5px;margin:8px 0 0}
+  @media (prefers-reduced-motion: reduce){
+    .pdeck-slide{transition:opacity .25s ease,visibility 0s linear .25s}
+    .pdeck-slide.is-center{transition:opacity .25s ease,visibility 0s}
+    .pdeck-slide.is-prev,.pdeck-slide.is-next{opacity:0;visibility:hidden;transform:translate(-50%,-50%)}
+    .pdeck-stage{transition:none}
+  }
+
+  /* Master footer — one band across the whole HHP site, modeled on the
+     bookshelf's BOOKVIZION bar: near-black band, hairline top border,
+     gold wordmark left, muted meta right. Same component as the showcase. */
+  .masterfoot{margin:44px -16px 0;background:#100D0A;border-top:1px solid var(--line);
+    color:var(--muted);font-size:13.5px;line-height:1.5;text-align:left}
+  .mf-in{max-width:892px;margin:0 auto;padding:20px 16px 24px;display:flex;flex-wrap:wrap;
+    align-items:center;justify-content:space-between;gap:10px 28px}
+  .mf-left{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 16px;min-width:0}
+  .mf-brand{color:#e8b34b;font-weight:700;letter-spacing:.12em;text-transform:uppercase;
+    font-size:12px;white-space:nowrap}
+  .mf-right{display:flex;flex-direction:column;gap:4px;align-items:flex-end;min-width:0}
+  .masterfoot a{color:var(--gold);text-decoration:none}
+  .masterfoot a:hover{text-decoration:underline}
+  @media(max-width:640px){
+    .mf-in{flex-direction:column;align-items:flex-start;gap:8px}
+    .mf-left{flex-direction:column;align-items:flex-start;gap:2px}
+    .mf-right{align-items:flex-start}
+  }
 
   /* ---------- Guides (lightbox) ----------
      Lulu guide = the flipbook viewer's own print guides (PAGE_SPEC:
@@ -118,46 +288,101 @@
 
   /* ---------- Lightbox ---------- */
   .lb{
-    position:fixed; inset:0; height:100dvh; background:rgba(8,6,4,.96); z-index:50;
+    position:fixed; inset:0; height:auto; background:rgba(8,6,4,.96); z-index:50;
     display:none; overflow-y:auto; overscroll-behavior:contain; padding:16px;
   }
   .lb.open{display:flex;}
   .lb .inner{margin:auto; width:100%; max-width:1000px;}
+  .lbrail{
+    display:block; margin-top:12px;
+    background:rgba(22,22,21,.92); border:1px solid rgba(216,190,140,.22);
+    border-radius:16px; padding:12px 14px calc(12px + env(safe-area-inset-bottom, 0px));
+  }
+  .lb .cap{color:#e6e1d5; font-size:14px; line-height:1.55; margin-top:10px;}
+  .lb .cap b{color:#f4f1ea;}
+  .takerow{
+    display:inline-flex; align-items:center; gap:6px; margin-top:0; align-self:flex-start;
+    background:rgba(0,0,0,.45); border:1px solid rgba(216,190,140,.20);
+    border-radius:12px; padding:3px 6px;
+  }
+  .takerow .navbtn{width:38px; height:38px; font-size:20px;}
+  .takerow .codechip{padding:4px 9px; font-size:12px;}
+  .takerow .count{font-size:12px;}
+  .takerow[hidden]{display:none;}
+  .takerow .count{flex:none; text-align:center; color:#b9b2a4; font-size:12.5px; font-variant-numeric:tabular-nums;}
   .lb .spread{cursor:default;}
   .lb .close{
     position:fixed; top:14px; right:14px; width:48px; height:48px; z-index:2;
-    border-radius:50%; border:1px solid var(--line); background:var(--card);
-    color:var(--ink); font-size:22px; cursor:pointer;
+    border-radius:50%; border:1px solid rgba(244,241,234,.45); background:rgba(255,255,255,.07);
+    color:#f4f1ea; font-size:22px; cursor:pointer;
+  }
+  /* Landscape / short viewport: the lightbox goes SIDE BY SIDE — the plate is
+     the main thing. The plate column takes the dominant share of the frame
+     (dvh used as a height CAP only, per the backdrop rule); a side rail holds
+     the caption, counter, prev/next and guide toggles, and scrolls internally
+     if its text overflows. Nothing clips, nothing leaves the frame. */
+  @media (orientation: landscape) and (max-height: 560px){
+    .lb{padding:12px;}
+    .lb .inner{
+      display:grid; grid-template-columns:minmax(0,1fr) 232px;
+      grid-template-rows:minmax(0,1fr);
+      column-gap:14px; width:100%; max-width:none; height:100%; margin:0;
+    }
+    .lb .spread{
+      grid-column:1; align-self:center; justify-self:center;
+      width:fit-content; max-width:100%; margin:0;
+    }
+    .lb .spread .page{flex:0 1 auto; width:auto; min-width:0;}
+    .lb .page img{
+      width:auto; height:auto; max-width:100%;
+      max-height:calc(100vh - 24px); max-height:calc(100dvh - 24px);
+    }
+    .lbrail{
+      grid-column:2; display:flex; flex-direction:column; min-height:0;
+      overflow-y:auto; overscroll-behavior:contain; margin-top:0;
+      padding:12px 14px;
+    }
+    .lb .close{top:10px; right:258px;}
+    .lb .lbnav{margin-top:0; flex-wrap:wrap; justify-content:space-between;}
+    .lb .lbnav .cap{order:-1; flex:1 1 100%; text-align:left;}
+    .lb .guides{flex-direction:row; align-items:center; margin:0;}
   }
   .lbnav{
-    display:flex; align-items:center; gap:12px; margin-top:16px;
+    display:flex; align-items:center; gap:8px; margin-top:10px;
+    background:rgba(0,0,0,.45); border:1px solid rgba(216,190,140,.20);
+    border-radius:14px; padding:4px 8px;
   }
+  .lbnav .count{display:inline; flex:1; text-align:center; color:#b9b2a4; font-size:12.5px; margin-top:0; font-variant-numeric:tabular-nums;}
   .lbnav .cap{flex:1; text-align:center; color:var(--ink); font-size:17px; margin-top:0;}
   .lbnav .count{display:block; color:var(--muted); font-size:14px; margin-top:2px;}
   .navbtn{
-    flex:none; width:52px; height:52px; border-radius:50%; cursor:pointer;
-    border:1px solid var(--line); background:#f5e9d5; color:#2b2118;
-    font-size:26px; line-height:1; font-weight:700;
+    flex:none; width:44px; height:44px; border-radius:50%; cursor:pointer;
+    border:0; background:transparent; color:#f4f1ea;
+    font-size:24px; line-height:1; display:inline-flex; align-items:center; justify-content:center;
+    font-family:inherit; -webkit-tap-highlight-color:transparent; padding:0 0 4px;
   }
   .navbtn[disabled]{opacity:.3; cursor:default;}
   .guides{
-    display:flex; flex-wrap:wrap; gap:10px; justify-content:center; margin-top:16px;
+    position:absolute; top:14px; left:14px; z-index:70;
+    display:flex; gap:8px; margin:0;
   }
   .gbtn{
-    font-family:Georgia,'Times New Roman',serif; font-size:15px; cursor:pointer;
-    background:#f5e9d5; color:#2b2118; border:1px solid #7a4f21; border-radius:8px;
-    padding:9px 16px; min-height:42px;
+    width:40px; height:40px; min-height:40px; padding:0; border-radius:50%; cursor:pointer;
+    display:flex; align-items:center; justify-content:center;
+    background:rgba(20,20,19,.55); color:#e8b34b; border:1px solid rgba(232,179,75,.55);
+    -webkit-tap-highlight-color:transparent;
   }
-  .gbtn[aria-pressed="true"]{background:var(--gold); border-color:var(--gold-dim); font-weight:700;}
+  .gbtn svg{width:20px; height:20px; display:block;}
+  .gbtn[aria-pressed="true"]{background:#e8b34b; border-color:#e8b34b; color:#171512; font-weight:700;}
 
   /* ---------- Side menu (drawer) + settings ---------- */
   .scrim{
-    position:fixed; inset:0; height:100dvh; background:rgba(8,6,4,.55); z-index:55;
+    position:fixed; inset:0; height:auto; background:rgba(8,6,4,.55); z-index:55;
     opacity:0; pointer-events:none; transition:opacity .25s ease;
   }
   .scrim.show{opacity:1; pointer-events:auto;}
   .drawer{
-    position:fixed; top:0; left:0; z-index:60; width:min(330px,86vw); height:100dvh;
+    position:fixed; top:0; bottom:0; left:0; z-index:60; width:min(330px,86vw); height:auto;
     overflow-y:auto; overscroll-behavior:contain;
     background:var(--bg2); border-right:1px solid var(--line);
     padding:18px 18px 28px;
@@ -167,7 +392,7 @@
   .dhead{display:flex; align-items:center; gap:10px; margin-bottom:14px;}
   .dhead b{flex:1; font-size:18px; line-height:1.25;}
   .dhead .dx{
-    flex:none; width:42px; height:42px; border-radius:50%; cursor:pointer;
+    flex:none; width:44px; height:44px; border-radius:50%; cursor:pointer;
     border:1px solid var(--line); background:var(--card); color:var(--ink); font-size:20px;
   }
   .dlink{
@@ -175,12 +400,14 @@
     border:1px solid var(--line); border-radius:10px; background:var(--card);
     color:var(--ink); text-decoration:none; font-weight:600; font-size:16px;
   }
-  .dlink.gold{background:var(--gold); color:#16120e; border-color:var(--gold-dim); font-weight:700;}
-  .dlink.current{color:var(--muted); border-style:dashed; font-weight:600;}
+  .dlink.current{background:var(--gold); color:#16120e; border-color:var(--gold-dim); border-style:solid; font-weight:700;}
   .dsec{
     font-size:12px; letter-spacing:.18em; text-transform:uppercase;
     color:var(--muted); font-weight:700; margin:22px 0 8px;
   }
+  .dlink.dnav{padding:10px 14px; font-size:15px; font-weight:500;
+    background:rgba(255,255,255,.02); border-color:rgba(255,255,255,.08); color:rgba(243,239,230,.88);}
+  #spreadsHead, #castHead, #bgHead, #draftHead{scroll-margin-top:84px;}
   .drawer select{flex:none; width:100%;}
   .dnote{color:var(--muted); font-size:13px; line-height:1.5; margin-top:14px;}
   .setrow{
@@ -193,10 +420,20 @@
   .seg{display:flex; flex:none; border:1px solid var(--gold-dim); border-radius:10px; overflow:hidden;}
   .seg button{
     appearance:none; border:0; background:var(--card2); color:var(--muted);
-    font-size:15px; font-weight:600; padding:9px 16px; cursor:pointer; min-height:42px;
+    font-size:15px; font-weight:600; padding:9px 16px; cursor:pointer; min-height:44px;
   }
   .seg button[aria-pressed="true"]{background:var(--gold); color:#16120e;}
 
+</style>
+<style>
+/* Dark charcoal scrollbars site-wide (Jon, 2026-11-21): no white browser-default bars */
+:root{color-scheme:dark}
+html{scrollbar-color:#4d4d4d #101010}
+::-webkit-scrollbar{width:10px;height:10px}
+::-webkit-scrollbar-track{background:#101010}
+::-webkit-scrollbar-thumb{background:#4d4d4d;border-radius:6px;border:2px solid #101010}
+::-webkit-scrollbar-thumb:hover{background:#666666}
+::-webkit-scrollbar-corner{background:#101010}
 </style>
 </head>
 <body>
@@ -211,18 +448,60 @@
   <header>
     <div class="kicker">Spread Review</div>
     <h1>Marmalade — The Hero</h1>
-    <p class="sub">Every spread in the current preview book, on one page &mdash; no bookshelf, no menus. Tap any spread to see it big.</p>
+    <p class="sub">Everything in one place for spread-making &mdash; the spreads first, then the whole cast. It&rsquo;s all a work in progress and it&rsquo;ll all change; that&rsquo;s what this page is for. Tap a spread to see it big. Tap a cast card to turn it over.</p>
   </header>
 
-  <p class="hint">Tap a spread to view it big.</p>
+  <p class="hint">Looking for the books? They&rsquo;re not spread options &mdash; the mockup book and the Real Book live on <a href="flipbook/">the bookshelf</a>.</p>
 
-  <main id="cards"></main>
+  <div class="sechead" id="spreadsHead">
+    <div class="kicker">The Spreads</div>
+    <h2>The book, page by page</h2>
+    <p class="sub">Our spreads, in story order, as they come together. Each card steps through its takes with the arrows &mdash; <b>the first take is the current one</b> (the gold chip; it&rsquo;s the take in the Real Book, locked where marked). Lois&rsquo;s Rev. 1 drafts live in her own deck at the bottom of the page. Tap a spread to see it big &mdash; the seam guide in the big view marks the center fold.</p>
+  </div>
+  <main id="spreads"><div class="pgroup pgroup-spreads" id="pgroup-spreads"><h3 class="pgroup-h">Story spreads</h3></div></main>
 
-  <footer>
-    Marmalade — The Hero &copy; Carol &middot; A work in progress<br>
-    <a href="index.html">Back to the project page</a>
-  </footer>
+  <div class="sechead" id="castHead">
+    <div class="kicker">The Cast</div>
+    <h2>Flip a card, meet the cast</h2>
+    <p class="sub">Every cast member as a flip card &mdash; portrait on the front, full body on the back. The whole cast is locked. Tap a card to turn it over.</p>
+  </div>
+  <div class="castgrid" id="castGrid"></div>
+
+  <div class="sechead" id="bgHead">
+    <div class="kicker">Background Cast</div>
+    <h2>The extras</h2>
+    <p class="sub">One sheet of background guests for the party spread. People only &mdash; Jon ruled no animal extras (Nov 29).</p>
+  </div>
+  <div id="bgWrap"></div>
+
+  <div class="sechead" id="draftHead">
+    <div class="kicker">Reference</div>
+    <h2>Lois&rsquo;s Draft Artwork</h2>
+    <p class="sub">Lois&rsquo;s fifteen Rev. 1 illustrations &mdash; the placeholder art the mockup book is built with, and the composition reference each spread started from. Placeholder only, never the book&rsquo;s finish. Flip through them, or tap one to see it big.</p>
+  </div>
+  <div class="pdeck" id="draftDeck" tabindex="0" role="group" aria-roledescription="carousel" aria-label="Flip through Lois&rsquo;s Rev. 1 artwork">
+    <div class="pdeck-stage" id="draftStage">
+      <button type="button" class="deck-arrow deck-prev" id="draftPrev" aria-label="Previous illustration">&lsaquo;</button>
+      <button type="button" class="deck-arrow deck-next" id="draftNext" aria-label="Next illustration">&rsaquo;</button>
+    </div>
+    <div class="deck-bar"><span class="deck-count" id="draftCount" aria-live="polite">1 / 15</span></div>
+    <p class="deck-taphint">Swipe or tap the arrows to flip &middot; tap a picture to see it big</p>
+  </div>
+
 </div>
+
+<footer class="masterfoot">
+  <div class="mf-in">
+    <div class="mf-left">
+      <span class="mf-brand">Marmalade — The Hero</span>
+      <span>&copy; Carol 2026 &middot; A work in progress</span>
+    </div>
+    <div class="mf-right">
+      <a href="index.html">Back to the project page</a>
+      <div>Produced by Jon Farrell &middot; <a href="https://github.com/MyDigitalStudioz/Marmalade-The-Hero" target="_blank" rel="noopener">Project on GitHub</a></div>
+    </div>
+  </div>
+</footer>
 
 <button id="toTop" aria-label="Back to top" title="Back to top">&uarr;</button>
 
@@ -233,49 +512,65 @@
     <button class="dx" id="drawerClose" aria-label="Close menu">&times;</button>
   </div>
   <nav>
-    <a class="dlink gold" href="flipbook/">Go to the bookshelf &rarr;</a>
+    <a class="dlink" href="flipbook/">Go to the bookshelf &rarr;</a>
     <a class="dlink" href="index.html">Project showcase</a>
     <span class="dlink current">Spread review &mdash; you&rsquo;re here</span>
+  </nav>
+  <div class="dsec">On this page</div>
+  <nav>
+    <a class="dlink dnav" href="#spreadsHead">The Spreads</a>
+    <a class="dlink dnav" href="#castHead">The Cast</a>
+    <a class="dlink dnav" href="#bgHead">Background Cast</a>
+    <a class="dlink dnav" href="#draftHead">Lois&rsquo;s Rev. 1 Drafts</a>
   </nav>
   <div class="dsec">Version</div>
   <select id="verSel" aria-label="Choose a spread review version"></select>
   <div class="dsec">Page settings</div>
   <div class="setrow">
-    <div class="lab"><b>Lulu guides</b><span>TRIM (red) and SAFE (purple dashed) frames on every page &mdash; the flipbook&rsquo;s print guides.</span></div>
+    <div class="lab"><b>Lulu guides</b><span>TRIM (red) and SAFE (purple dashed) frames on every plate &mdash; the flipbook&rsquo;s print guides.</span></div>
     <div class="seg" role="group" aria-label="Lulu guides">
       <button data-set="lulu" data-val="off" aria-pressed="true">Off</button>
       <button data-set="lulu" data-val="on" aria-pressed="false">On</button>
     </div>
   </div>
   <div class="setrow">
-    <div class="lab"><b>Seam guide</b><span>The amber band down the middle of each spread &mdash; the fold, where the pages meet.</span></div>
+    <div class="lab"><b>Seam guide</b><span>The amber band down the middle in the big view &mdash; the fold, where the pages of a spread would meet.</span></div>
     <div class="seg" role="group" aria-label="Seam guide">
       <button data-set="seam" data-val="off" aria-pressed="true">Off</button>
       <button data-set="seam" data-val="on" aria-pressed="false">On</button>
     </div>
   </div>
   <div class="setrow">
-    <div class="lab"><b>Captions</b><span>The description under each spread card.</span></div>
+    <div class="lab"><b>Captions</b><span>The description under each card.</span></div>
     <div class="seg" role="group" aria-label="Captions">
       <button data-set="caps" data-val="off" aria-pressed="false">Off</button>
       <button data-set="caps" data-val="on" aria-pressed="true">On</button>
     </div>
   </div>
-  <p class="dnote">Settings apply to the spreads on this page and in the big view &mdash; and they stick on this device.</p>
+  <p class="dnote">Settings apply to the plates on this page and in the big view &mdash; and they stick on this device.</p>
 </aside>
 
-<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Spread, enlarged">
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Plate, enlarged">
   <button class="close" id="lbClose" aria-label="Close">&times;</button>
+    <div class="guides" id="lbGuides">
+      <button class="gbtn" id="seamBtn" aria-pressed="false" aria-label="Show seam guide" title="Seam guide"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><line x1="12" y1="5" x2="12" y2="19" stroke="currentColor" stroke-width="1.8" stroke-dasharray="3 2.4"/></svg></button>
+      <button class="gbtn" id="luluBtn" aria-pressed="false" aria-label="Show Lulu guide" title="Lulu guide"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.8"/><rect x="6.5" y="7.5" width="11" height="9" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></button>
+    </div>
   <div class="inner">
     <div class="spread" id="lbSpread"></div>
-    <div class="lbnav">
-      <button class="navbtn" id="lbPrev" aria-label="Previous spread">&#8249;</button>
-      <p class="cap"><span id="lbCap"></span><span class="count" id="lbCount"></span></p>
-      <button class="navbtn" id="lbNext" aria-label="Next spread">&#8250;</button>
+    <div class="lbrail">
+    <div class="takerow" id="lbTakeRow" hidden>
+      <button class="navbtn" id="lbTakePrev" type="button" aria-label="Previous take">&#8249;</button>
+      <span class="codechip" id="lbTakeChip"></span>
+      <span class="count" id="lbTakeCount"></span>
+      <button class="navbtn" id="lbTakeNext" type="button" aria-label="Next take">&#8250;</button>
     </div>
-    <div class="guides">
-      <button class="gbtn" id="seamBtn" aria-pressed="false">Show seam guide</button>
-      <button class="gbtn" id="luluBtn" aria-pressed="false">Show Lulu guide</button>
+    <p class="cap"><span id="lbCap"></span></p>
+    <div class="lbnav">
+      <button class="navbtn" id="lbPrev" aria-label="Previous plate">&#8249;</button>
+      <span class="count" id="lbCount"></span>
+      <button class="navbtn" id="lbNext" aria-label="Next plate">&#8250;</button>
+    </div>
     </div>
   </div>
 </div>
@@ -284,90 +579,82 @@
 /* VERSIONS — when a new version page ships, add its entry here AND to the
    VERSIONS list on every earlier version page, so any link can reach any version. */
 var VERSIONS = [
-  { v: "V1", file: "spread-options-v1.html", label: "V1 — Starter preview" },
-  { v: "V2", file: "spread-options-v2.html", label: "V2 — Lois mockup spreads", current: true }
+  { v: "V1", file: "spread-options-v1.html", label: "V1 — First decks · Nov 29, 2026", current: false },
+  { v: "V2", file: "spread-options-v2.html", label: "V2 — Full artwork · Nov 30, 2026", current: true }
 ];
 
-/* SPREADS — one entry per Overview card: covers single, story pages paired. */
-var IMG = "review-assets/v2/"; /* V1 is FROZEN: this page reads its own snapshot copies, never the live flipbook images. */
-var SPREADS = [
-  { title: "Front cover", pages: "Cover", imgs: ["front.jpg"],
-    cap: "<b>Front cover</b> \u2014 GPT mockup cover (Jon, Nov 29). Mockup only \u2014 not final cover art." },
-  { title: "S01 — Meet Marmalade", pages: "Pages 1–2", imgs: ["s01.jpg"],
-    cap: "<b>S01 · Meet Marmalade</b> \u2014 Lois\u2019s Rev. 1 mockup image. Placeholder only \u2014 never style authority." },
-  { title: "S01-A \u2014 Porch Steps (art take 1)", pages: "Pages 1\u20132", imgs: ["s01-a.jpg"],
-    cap: "<b>S01-A \u00b7 Porch Steps</b> \u2014 real art take 1 (Nov 29). Marmalade lounging on the porch steps, pumpkins beside him, stable in the sunset distance. Hero centered \u2014 face near the seam." },
-  { title: "S01-B \u2014 On the Table, Hero Right (art take 2)", pages: "Pages 1\u20132", imgs: ["s01-b.jpg"],
-    cap: "<b>S01-B \u00b7 On the Table, Hero Right</b> \u2014 real art take 2 (Nov 29). Lois\u2019s composition: on the table, window framing the stable. Text room on the left; seam band clear." },
-  { title: "S01-C \u2014 On the Table, Hero Left (art take 3) \u2014 LOCKED", pages: "Pages 1\u20132", imgs: ["s01-c.jpg"],
-    cap: "<b>S01-C \u00b7 On the Table, Hero Left</b> \u2014 real art take 3 (Nov 29). Marmalade on the left page facing right, like Lois\u2019s mockup. Text room on the right; stable high in the distance. <b>LOCKED by Jon, Nov 30</b> \u2014 Spread 1\u2019s art. Watch item for layout: his front paws reach the gutter line." },
-  { title: "S02 — Boundless Appetite", pages: "Pages 3–4", imgs: ["s02.jpg"],
-    cap: "<b>S02 · Boundless Appetite</b> \u2014 Lois\u2019s Rev. 1 mockup image. Placeholder only \u2014 never style authority." },
-  { title: "S02-A \u2014 The Party (art take 1) \u2014 LOCKED", pages: "Pages 3\u20134", imgs: ["s02-a.jpg"],
-    cap: "<b>S02-A \u00b7 The Party</b> \u2014 real art take 1 (Nov 30). Marmalade centerpiece on the party table, paw in the dog-food bowl; the locked crowd plus Carol (left, green sweater) and Grover (right, blue plaid). Gate flags: Carol\u2019s likeness drifted toward a generic guest; text room shrank to the upper wall band. <b>LOCKED by Jon as-is, Nov 30.</b>" },
-  { title: "S03 — A Lover, Not a Fighter — The Storm", pages: "Pages 5–6", imgs: ["s03.jpg"],
-    cap: "<b>S03 · A Lover, Not a Fighter — The Storm</b> \u2014 Lois\u2019s Rev. 1 mockup image. Placeholder only \u2014 never style authority." },
-  { title: "S03-A \u2014 King of His Domaine (art take 1)", pages: "Pages 5\u20136", imgs: ["s03-a.jpg"],
-    cap: "<b>S03-A \u00b7 King of His Domaine</b> \u2014 real art take 1 (Nov 30, overnight). Regal on the porch rail, the storm massing behind him, the stable below. Text room left; seam clean. Gate: PASS, strong." },
-  { title: "S04 — Whiskers A-Twitching", pages: "Pages 7–8", imgs: ["s04.jpg"],
-    cap: "<b>S04 · Whiskers A-Twitching</b> \u2014 Lois\u2019s Rev. 1 mockup image. Placeholder only \u2014 never style authority." },
-  { title: "S04-A \u2014 Whiskers A-Twitching (art take 1)", pages: "Pages 7\u20138", imgs: ["s04-a.jpg"],
-    cap: "<b>S04-A \u00b7 Whiskers A-Twitching</b> \u2014 real art take 1 (Nov 30, overnight). The alert close study: ears back, whiskers forward, tail a metronome; Carol and Grover watch from behind. Text room right. Gate: PASS \u2014 Carol\u2019s likeness drifts in background (recurring pattern)." },
-  { title: "S05 — Scratch at the Door", pages: "Pages 9–10", imgs: ["s05.jpg"],
-    cap: "<b>S05 · Scratch at the Door</b> \u2014 Lois\u2019s Rev. 1 mockup image. Placeholder only \u2014 never style authority." },
-  { title: "S05-A \u2014 Scratch at the Door (art take 1)", pages: "Pages 9\u201310", imgs: ["s05-a.jpg"],
-    cap: "<b>S05-A \u00b7 Scratch at the Door</b> \u2014 real art take 1 (Nov 30, overnight). Paw raised at the door, glancing back at the household. Text room on the calm wall. Gate: PASS \u2014 Carol drift pattern again; Grover reads well." },
-  { title: "S06 — The Lump of Grey", pages: "Pages 11–12", imgs: ["s06.jpg"],
-    cap: "<b>S06 · The Lump of Grey</b> \u2014 Lois\u2019s Rev. 1 mockup image. Placeholder only \u2014 never style authority." },
-  { title: "S06-A \u2014 The Lump of Grey (art take 1)", pages: "Pages 11\u201312", imgs: ["s06-a.jpg"],
-    cap: "<b>S06-A \u00b7 The Lump of Grey</b> \u2014 real art take 1 (Nov 30, overnight). The discovery: Misses soaked flat on the step, Marmalade in the doorway mid-meow. Text room upper-right (modest). Gate: PASS." },
-  { title: "S06-B \u2014 The Lump of Grey, from the Porch (art take 2)", pages: "Pages 11\u201312", imgs: ["s06-b.jpg"],
-    cap: "<b>S06-B \u00b7 The Lump of Grey, from the Porch</b> \u2014 real art take 2 (Nov 30, overnight). Alternate viewpoint: outside with Misses in the rain, Marmalade reaching a paw down from the lit doorway. Text room upper-left. Gate: PASS, strong." },
-  { title: "S07 — To the Bathtub!", pages: "Pages 13–14", imgs: ["s07.jpg"],
-    cap: "<b>S07 · To the Bathtub!</b> \u2014 Lois\u2019s Rev. 1 mockup image. Placeholder only \u2014 never style authority." },
-  { title: "S07-A \u2014 To the Bathtub! (art take 1)", pages: "Pages 13\u201314", imgs: ["s07-a.jpg"],
-    cap: "<b>S07-A \u00b7 To the Bathtub!</b> \u2014 real art take 1 (Nov 30, overnight). The rescue dash: soggy Misses carried by the scruff, wet paw prints behind, the steaming tub ahead. Gate: PASS, strong." },
-  { title: "S08 — Marmie's Misses", pages: "Pages 15–16", imgs: ["s08.jpg"],
-    cap: "<b>S08 · Marmie's Misses</b> \u2014 Lois\u2019s Rev. 1 mockup image. Placeholder only \u2014 never style authority." },
-  { title: "S08-A \u2014 Marmie\u2019s Misses (art take 1)", pages: "Pages 15\u201316", imgs: ["s08-a.jpg"],
-    cap: "<b>S08-A \u00b7 Marmie\u2019s Misses</b> \u2014 real art take 1 (Nov 30, overnight). She cuddles with her Hero by the hearth, his paw draped over her. Text room right. Gate: PASS, strong." },
-  { title: "S09 — Now a Matriarch", pages: "Pages 17–18", imgs: ["s09.jpg"],
-    cap: "<b>S09 · Now a Matriarch</b> \u2014 Lois\u2019s Rev. 1 mockup image. Placeholder only \u2014 never style authority." },
-  { title: "S09-A \u2014 Now a Matriarch (art take 1)", pages: "Pages 17\u201318", imgs: ["s09-a.jpg"],
-    cap: "<b>S09-A \u00b7 Now a Matriarch</b> \u2014 real art take 1 (Nov 30, overnight). Misses nesting in the closet, Marmalade keeping watch in the summer light. Text room left. Gate: PASS \u2014 her ghost striping reads a touch strong." },
-  { title: "S10 — A Son!", pages: "Pages 19–20", imgs: ["s10.jpg"],
-    cap: "<b>S10 · A Son!</b> \u2014 Lois\u2019s Rev. 1 mockup image. Placeholder only \u2014 never style authority." },
-  { title: "S10-A \u2014 A Son! (art take 1)", pages: "Pages 19\u201320", imgs: ["s10-a.jpg"],
-    cap: "<b>S10-A \u00b7 A Son!</b> \u2014 real art take 1 (Nov 30, overnight). Marmalade peeks around the door at his newborn son; Misses licks him clean in the nest. Gate: PASS, strong." },
-  { title: "S11 — A Quilt of Colors", pages: "Pages 21–22", imgs: ["s11.jpg"],
-    cap: "<b>S11 · A Quilt of Colors</b> \u2014 Lois\u2019s Rev. 1 mockup image. Placeholder only \u2014 never style authority." },
-  { title: "S11-A \u2014 A Quilt of Colors (art take 1)", pages: "Pages 21\u201322", imgs: ["s11-a.jpg"],
-    cap: "<b>S11-A \u00b7 A Quilt of Colors</b> \u2014 real art take 1 (Nov 30, overnight). Friday mid-pounce at the yarn ball, his quilt coat in the sun; both parents watching. Text room left. Gate: PASS \u2014 Friday\u2019s face grazes the seam band\u2019s edge (refine candidate)." },
-  { title: "S11-B \u2014 A Quilt of Colors, the Leap (art take 2)", pages: "Pages 21\u201322", imgs: ["s11-b.jpg"],
-    cap: "<b>S11-B \u00b7 A Quilt of Colors, the Leap</b> \u2014 real art take 2 (Nov 30, overnight). Friday airborne at the yarn, face clear of the seam; parents grouped at right. Text room above them. Gate: PASS, strong \u2014 the print-safer composition." },
-  { title: "S12 — Named Friday", pages: "Pages 23–24", imgs: ["s12.jpg"],
-    cap: "<b>S12 · Named Friday</b> \u2014 Lois\u2019s Rev. 1 mockup image. Placeholder only \u2014 never style authority." },
-  { title: "S12-A \u2014 Named Friday (art take 1)", pages: "Pages 23\u201324", imgs: ["s12-a.jpg"],
-    cap: "<b>S12-A \u00b7 Named Friday</b> \u2014 real art take 1 (Nov 30, overnight). The naming-morning family portrait: all three cats with Carol kneeling and Grover behind. Gate: PASS \u2014 Carol\u2019s likeness is the soft spot (refine first)." },
-  { title: "S12-B \u2014 Named Friday, Cats in Front (art take 2)", pages: "Pages 23\u201324", imgs: ["s12-b.jpg"],
-    cap: "<b>S12-B \u00b7 Named Friday, Cats in Front</b> \u2014 real art take 2 (Nov 30, overnight). The cats hero the frame, the couple smaller behind; big calm center wall for text. Gate: PASS \u2014 Carol still soft, but less prominent." },
-  { title: "S13 — Misses Disappears", pages: "Pages 25–26", imgs: ["s13.jpg"],
-    cap: "<b>S13 · Misses Disappears</b> \u2014 Lois\u2019s Rev. 1 mockup image. Placeholder only \u2014 never style authority." },
-  { title: "S13-A \u2014 Misses Disappears (art take 1)", pages: "Pages 25\u201326", imgs: ["s13-a.jpg"],
-    cap: "<b>S13-A \u00b7 Misses Disappears</b> \u2014 real art take 1 (Nov 30, overnight). The dusk search: Grover\u2019s lantern, the empty stable, her cushion on the porch. Text room left. Gate: PASS \u2014 Grover reads young here." },
-  { title: "S14 — Friday's Pop", pages: "Pages 27–28", imgs: ["s14.jpg"],
-    cap: "<b>S14 · Friday's Pop</b> \u2014 Lois\u2019s Rev. 1 mockup image. Placeholder only \u2014 never style authority." },
-  { title: "S14-A \u2014 Friday\u2019s Pop (art take 1)", pages: "Pages 27\u201328", imgs: ["s14-a.jpg"],
-    cap: "<b>S14-A \u00b7 Friday\u2019s Pop</b> \u2014 real art take 1 (Nov 30, overnight). He sleeps curled around his son, chin on the kitten\u2019s head, moon in the window. Text room right. Gate: PASS, strong." },
-  { title: "S15 — Our Great Delight", pages: "Pages 29–30", imgs: ["s15.jpg"],
-    cap: "<b>S15 · Our Great Delight</b> \u2014 Lois\u2019s Rev. 1 mockup image. Placeholder only \u2014 never style authority." },
-  { title: "S15-A \u2014 Our Great Delight (art take 1)", pages: "Pages 29\u201330", imgs: ["s15-a.jpg"],
-    cap: "<b>S15-A \u00b7 Our Great Delight</b> \u2014 real art take 1 (Nov 30, overnight). The sunrise finale: paw to paw on the porch step, the farm in golden mist. Text room right. Gate: PASS, strong." },
-  { title: "S15-B \u2014 Our Great Delight, the Vista (art take 2)", pages: "Pages 29\u201330", imgs: ["s15-b.jpg"],
-    cap: "<b>S15-B \u00b7 Our Great Delight, the Vista</b> \u2014 real art take 2 (Nov 30, overnight). The wide sunrise: paw to paw on the steps, Carol and Grover witnessing from the doorway, the whole farm beyond. Gate: PASS \u2014 A is the intimate portrait, B is the whole world." },
-  { title: "Back cover", pages: "Cover", imgs: ["back.jpg"],
-    cap: "<b>Back cover</b> \u2014 GPT mockup cover (Jon, Nov 29). Mockup only \u2014 not final cover art." }
+/* V2 is a FROZEN snapshot too: this page reads its own snapshot copies in
+   review-assets/v2/, never the live showcase or flipbook images. */
+var IMG = "review-assets/v2/";
+
+
+var BG = { code: "", kind: "Extras sheet", takes: ["background-cast.jpg"], name: "The Party Crowd",
+  cap: "<b>The extras sheet</b> — seven background guests for crowd scenes, the crowd in Spread 2: the red-haired boy with the cupcake, the woman in lavender, the older woman in deep green, the bearded man in rust-brown, the woman in teal, the laughing man in red plaid, and the woman in coral. Background only — a half-step softer than the named cast, and never resembling Carol or Grover." };
+/* DRAFT — Lois's fifteen Draft 1 illustrations, in manuscript (story)
+   order: her original placeholder art, the same images the mockup books
+   are built with, kept here as a quick reference. Scene names and notes
+   follow the Draft 1 illustration inventory. plain:true — reference art
+   takes no print-guide overlays in the big view. */
+var DRAFT = [
+  { code: "S01", img: "s01.jpg", plain: true, ar: "1400/933", name: "Meet Marmalade",
+    alt: "Lois's Rev. 1 placeholder illustration for Spread 1 — Marmalade on the table at the farm",
+    cap: "Lois&rsquo;s Rev. 1 placeholder for <b>Spread 1 &middot; Pages 1&ndash;2</b> — Marmalade on the table at the farm. Composition reference only; the finished spread above started from the poem first, with this as its layout reference." },
+  { code: "S02", img: "s02.jpg", plain: true, ar: "1400/933", name: "Boundless Appetite",
+    alt: "Lois's Rev. 1 placeholder illustration for Spread 2 — the party, Marmalade in the dog-food bowl",
+    cap: "Lois&rsquo;s Rev. 1 placeholder for <b>Spread 2 &middot; Pages 3&ndash;4</b> — the party, Marmalade in the dog-food bowl. Composition reference only; the finished spread above started from the poem first, with this as its layout reference." },
+  { code: "S03", img: "s03.jpg", plain: true, ar: "1400/933", name: "King of His Domaine",
+    alt: "Lois's Rev. 1 placeholder illustration for Spread 3 — Marmalade on the porch rail, the storm coming",
+    cap: "Lois&rsquo;s Rev. 1 placeholder for <b>Spread 3 &middot; Pages 5&ndash;6</b> — Marmalade on the porch rail, the storm coming. Composition reference only; the finished spread above started from the poem first, with this as its layout reference." },
+  { code: "S04", img: "s04.jpg", plain: true, ar: "1400/933", name: "Whiskers A-Twitching",
+    alt: "Lois's Rev. 1 placeholder illustration for Spread 4 — Marmalade alert in the garden",
+    cap: "Lois&rsquo;s Rev. 1 placeholder for <b>Spread 4 &middot; Pages 7&ndash;8</b> — Marmalade alert in the garden. Composition reference only; the finished spread above started from the poem first, with this as its layout reference." },
+  { code: "S05", img: "s05.jpg", plain: true, ar: "1400/933", name: "Scratch at the Door",
+    alt: "Lois's Rev. 1 placeholder illustration for Spread 5 — the scratch at the door",
+    cap: "Lois&rsquo;s Rev. 1 placeholder for <b>Spread 5 &middot; Pages 9&ndash;10</b> — the scratch at the door. Composition reference only; the finished spread above started from the poem first, with this as its layout reference." },
+  { code: "S06", img: "s06.jpg", plain: true, ar: "1400/933", name: "The Lump of Grey",
+    alt: "Lois's Rev. 1 placeholder illustration for Spread 6 — the wet lump at the storm door",
+    cap: "Lois&rsquo;s Rev. 1 placeholder for <b>Spread 6 &middot; Pages 11&ndash;12</b> — the wet lump at the storm door. Composition reference only; the finished spread above started from the poem first, with this as its layout reference." },
+  { code: "S07", img: "s07.jpg", plain: true, ar: "1400/933", name: "To the Bathtub!",
+    alt: "Lois's Rev. 1 placeholder illustration for Spread 7 — the rescue run through the rain",
+    cap: "Lois&rsquo;s Rev. 1 placeholder for <b>Spread 7 &middot; Pages 13&ndash;14</b> — the rescue run through the rain. Composition reference only; the finished spread above started from the poem first, with this as its layout reference." },
+  { code: "S08", img: "s08.jpg", plain: true, ar: "1400/933", name: "Marmie&rsquo;s Misses",
+    alt: "Lois's Rev. 1 placeholder illustration for Spread 8 — the two cats by the fire",
+    cap: "Lois&rsquo;s Rev. 1 placeholder for <b>Spread 8 &middot; Pages 15&ndash;16</b> — the two cats by the fire. Composition reference only; the finished spread above started from the poem first, with this as its layout reference." },
+  { code: "S09", img: "s09.jpg", plain: true, ar: "1400/933", name: "Now a Matriarch",
+    alt: "Lois's Rev. 1 placeholder illustration for Spread 9 — Misses in her closet nest",
+    cap: "Lois&rsquo;s Rev. 1 placeholder for <b>Spread 9 &middot; Pages 17&ndash;18</b> — Misses in her closet nest. Composition reference only; the finished spread above started from the poem first, with this as its layout reference." },
+  { code: "S10", img: "s10.jpg", plain: true, ar: "1400/933", name: "A Son!",
+    alt: "Lois's Rev. 1 placeholder illustration for Spread 10 — the newborn kitten peeks out",
+    cap: "Lois&rsquo;s Rev. 1 placeholder for <b>Spread 10 &middot; Pages 19&ndash;20</b> — the newborn kitten peeks out. Composition reference only; the finished spread above started from the poem first, with this as its layout reference." },
+  { code: "S11", img: "s11.jpg", plain: true, ar: "1400/933", name: "A Quilt of Colors",
+    alt: "Lois's Rev. 1 placeholder illustration for Spread 11 — Friday at play",
+    cap: "Lois&rsquo;s Rev. 1 placeholder for <b>Spread 11 &middot; Pages 21&ndash;22</b> — Friday at play. Composition reference only; the finished spread above started from the poem first, with this as its layout reference." },
+  { code: "S12", img: "s12.jpg", plain: true, ar: "1400/933", name: "Named Friday",
+    alt: "Lois's Rev. 1 placeholder illustration for Spread 12 — the naming day",
+    cap: "Lois&rsquo;s Rev. 1 placeholder for <b>Spread 12 &middot; Pages 23&ndash;24</b> — the naming day. Composition reference only; the finished spread above started from the poem first, with this as its layout reference." },
+  { code: "S13", img: "s13.jpg", plain: true, ar: "1400/933", name: "Misses Disappears",
+    alt: "Lois's Rev. 1 placeholder illustration for Spread 13 — the search at dusk",
+    cap: "Lois&rsquo;s Rev. 1 placeholder for <b>Spread 13 &middot; Pages 25&ndash;26</b> — the search at dusk. Composition reference only; the finished spread above started from the poem first, with this as its layout reference." },
+  { code: "S14", img: "s14.jpg", plain: true, ar: "1400/933", name: "Friday&rsquo;s Pop",
+    alt: "Lois's Rev. 1 placeholder illustration for Spread 14 — father and son",
+    cap: "Lois&rsquo;s Rev. 1 placeholder for <b>Spread 14 &middot; Pages 27&ndash;28</b> — father and son. Composition reference only; the finished spread above started from the poem first, with this as its layout reference." },
+  { code: "S15", img: "s15.jpg", plain: true, ar: "1400/933", name: "Our Great Delight",
+    alt: "Lois's Rev. 1 placeholder illustration for Spread 15 — the sunrise finale",
+    cap: "Lois&rsquo;s Rev. 1 placeholder for <b>Spread 15 &middot; Pages 29&ndash;30</b> — the sunrise finale. Composition reference only; the finished spread above started from the poem first, with this as its layout reference." }
 ];
+
+
+/* CAST — dashboard census order. Pair entries (Cocoa & Shadow, Yuki & Raja,
+   Ginger & the Spice Girls) get one flip card per member, as on the showcase. */
+var CAST = [
+  { slug: "marmalade", name: "Marmalade", cap: "Lead — the hero: a lover, not a fighter. Photo-governed likeness, locked Nov 29." },
+  { slug: "misses", name: "Marmie&rsquo;s Misses", cap: "The little grey cat he rescued from the storm. Designed from the poem and Lois&rsquo;s depictions; locked provisional — Lois&rsquo;s notes on her are still to come." },
+  { slug: "friday", name: "Friday", cap: "The quilt-coat kitten — some white, some grey, and orange, like a quilt. Locked on his first take, Nov 29." },
+  { slug: "carol", name: "Carol", cap: "The author — half of the household &lsquo;we&rsquo; who tell the story. Locked Nov 29." },
+  { slug: "grover", name: "Grover", cap: "The other half of the household &lsquo;we.&rsquo; Locked Nov 29 — the portrait was corrected the same night (a smudge on the photo, not a feature, removed)." }
+];
+
+var BADGE = '<span class="flipbadge" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#141414" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg></span>';
 
 var sel = document.getElementById("verSel");
 VERSIONS.forEach(function (it) {
@@ -382,85 +669,318 @@ sel.addEventListener("change", function () {
   }
 });
 
-function buildSpread(s, withGuides) {
+function luluOverlay() {
+  var lu = document.createElement("div");
+  lu.className = "lulu"; lu.setAttribute("aria-hidden", "true");
+  lu.innerHTML = '<i class="gTrim"></i><i class="gSafe"></i>' +
+    '<span class="gtag gtagT">TRIM</span><span class="gtag gtagS">SAFE</span>';
+  return lu;
+}
+function seamOverlay() {
+  var sm = document.createElement("div");
+  sm.className = "seam"; sm.setAttribute("aria-hidden", "true");
+  sm.innerHTML = '<i class="band"></i><i class="line"></i><span class="slab">SEAM</span>';
+  return sm;
+}
+/* A place entry carries an ordered takes list (takes[0] is the adopted
+   plate); p.take is the take currently picked on its card. Adding a take
+   later is a data-only change: one image file + one list entry. */
+function takeFile(p) { var t = p.takes || [p.img]; return t[p.take || 0]; }
+function buildPlate(p, withGuides, inLb) {
   var sp = document.createElement("div");
-  sp.className = "spread " + (s.imgs.length > 1 ? "pair" : "single");
-  s.imgs.forEach(function (src) {
-    var pg = document.createElement("div");
-    pg.className = "page";
-    var im = document.createElement("img");
-    im.src = IMG + src; im.alt = s.title + " — " + s.pages;
-    pg.appendChild(im);
-    if (withGuides) {
-      var lu = document.createElement("div");
-      lu.className = "lulu"; lu.setAttribute("aria-hidden", "true");
-      lu.innerHTML = '<i class="gTrim"></i><i class="gSafe"></i>' +
-        '<span class="gtag gtagT">TRIM</span><span class="gtag gtagS">SAFE</span>';
-      pg.appendChild(lu);
-    }
-    sp.appendChild(pg);
-  });
-  if (withGuides && s.imgs.length > 1) {
-    var sm = document.createElement("div");
-    sm.className = "seam"; sm.setAttribute("aria-hidden", "true");
-    sm.innerHTML = '<i class="band"></i><i class="line"></i><span class="slab">SEAM</span>';
-    sp.appendChild(sm);
-  }
+  sp.className = "spread wide";
+  var pg = document.createElement("div");
+  pg.className = "page";
+  var im = document.createElement("img");
+  im.src = IMG + takeFile(p); im.alt = (p.code ? p.code + " — " : "") + p.name.replace(/&amp;/g, "&").replace(/&rsquo;/g, "’");
+  pg.appendChild(im);
+  if (withGuides) pg.appendChild(luluOverlay());
+  sp.appendChild(pg);
+  if (withGuides && inLb) sp.appendChild(seamOverlay());
   return sp;
 }
 
-var main = document.getElementById("cards");
-SPREADS.forEach(function (s, i) {
+/* Take labels: a book entry may carry tlabels (its real take names —
+   S01-C, S06-B); otherwise the chip falls back to the CODE-Tn form. */
+function takeLabel(p) { if (p.tlabels) return p.tlabels[p.take || 0]; return p.code + "-T" + ((p.take || 0) + 1); }
+
+/* ---------- Take switcher — cycles a place card through its takes in
+   place. Per-card state lives on the entry (p.take), so the lightbox
+   opens on the take picked on the card; the counter always reads from
+   the takes list length, never a fixed number. ---------- */
+function takeSwitcher(p, imgEl) {
+  var row = document.createElement("div");
+  row.className = "verrow";
+  var pill = document.createElement("span");
+  pill.className = "tspill";
+  var prev = document.createElement("button");
+  prev.type = "button"; prev.className = "tsbtn"; prev.innerHTML = "&lsaquo;";
+  prev.setAttribute("aria-label", "Previous take of " + p.code);
+  var chip = document.createElement("span");
+  chip.className = "codechip";
+  var lab = document.createElement("span");
+  lab.className = "tscount"; lab.setAttribute("aria-live", "polite");
+  var next = document.createElement("button");
+  next.type = "button"; next.className = "tsbtn"; next.innerHTML = "&rsaquo;";
+  next.setAttribute("aria-label", "Next take of " + p.code);
+  function paint() {
+    chip.textContent = takeLabel(p);
+    chip.classList.toggle("gold", (p.take || 0) === 0);
+    lab.textContent = ((p.take || 0) + 1) + " of " + p.takes.length;
+  }
+  function step(d) {
+    var n = p.takes.length;
+    p.take = (((p.take || 0) + d) % n + n) % n;
+    var sp = imgEl.closest ? imgEl.closest(".spread") : null;
+    if (sp) sp.classList.add("fading");
+    imgEl.src = IMG + p.takes[p.take];
+    if (sp) setTimeout(function () { sp.classList.remove("fading"); }, 200);
+    paint();
+  }
+  p._syncTake = function () { imgEl.src = IMG + p.takes[p.take || 0]; paint(); };
+  prev.addEventListener("click", function () { step(-1); });
+  next.addEventListener("click", function () { step(1); });
+  pill.appendChild(prev); pill.appendChild(chip); pill.appendChild(lab); pill.appendChild(next);
+  row.appendChild(pill);
+  paint();
+  return row;
+}
+
+/* SPREADS — our spreads in story order. The FIRST take is the current
+   one (the gold chip — the take in the Real Book, locked where marked);
+   alternates follow. Lois's Rev. 1 illustrations live in her own deck
+   below, never as takes in these cards. */
+var SPREADS = [
+  { code: "S01", kind: "Spread", tag: "Spread — S01 · Pages 1–2 · LOCKED", takes: ["s01-c.jpg", "s01-a.jpg", "s01-b.jpg"], tlabels: ["S01-C", "S01-A", "S01-B"], name: "Meet Marmalade",
+    cap: "<b>Spread 1 &middot; Pages 1&ndash;2</b> — LOCKED by Jon (Nov 30) and in the Real Book. <b>S01-C</b> is the locked composition — the table at the left, Marmalade in profile facing right with his head turned to us, the poem&rsquo;s text room in the lower-right meadow. <b>S01-A</b> was the first take (the porch-steps hero) and <b>S01-B</b> the table-at-right variant. One watch item on C: his front paws reach the gutter line — the face is safe; a layout-stage note, not a render fix." },
+  { code: "S02", kind: "Spread", tag: "Spread — S02 · Pages 3–4 · LOCKED", takes: ["s02-a.jpg"], name: "Boundless Appetite",
+    cap: "<b>Spread 2 &middot; Pages 3&ndash;4</b> — LOCKED as-is by Jon (Nov 30) and in the Real Book. Marmalade is the centerpiece of the party table, one paw in the dog-food bowl, the champagne bucket at the right and all seven party guests around him — Grover reads as Grover. Two flags stand, accepted by Jon: Carol&rsquo;s likeness drifts at the left (the green-sweater hostess reads as a guest), and the text room is the upper wall band." },
+  { code: "S03", kind: "Spread", tag: "Spread — S03 · Pages 5–6", takes: ["s03-a.jpg"], name: "King of His Domaine",
+    cap: "<b>Spread 3 &middot; Pages 5&ndash;6</b> — Marmalade, regal on the porch rail under a golden sky, the storm massing behind him. A clean pass, no flags — the text room is the calm sky at the left. In the Real Book, awaiting Jon&rsquo;s lock." },
+  { code: "S04", kind: "Spread", tag: "Spread — S04 · Pages 7–8", takes: ["s04-a.jpg"], name: "Whiskers A-Twitching",
+    cap: "<b>Spread 4 &middot; Pages 7&ndash;8</b> — the alert close study: whiskers up, ears pricked, one paw raised as something rustles in the garden. Carol and Grover stand at the edges — Grover holds; Carol drifts young, the recurring group-scene item on the refine list." },
+  { code: "S05", kind: "Spread", tag: "Spread — S05 · Pages 9–10", takes: ["s05-a.jpg"], name: "Scratch at the Door",
+    cap: "<b>Spread 5 &middot; Pages 9&ndash;10</b> — the scratch at the door: Marmalade&rsquo;s paw raised mid-scratch, ears up, listening hard. Carol drifts young again in the doorway — the same refine item as Spread 4." },
+  { code: "S06", kind: "Spread", tag: "Spread — S06 · Pages 11–12", takes: ["s06-a.jpg", "s06-b.jpg"], tlabels: ["S06-A", "S06-B"], name: "The Lump of Grey",
+    cap: "<b>Spread 6 &middot; Pages 11&ndash;12</b> — the discovery. <b>S06-A</b> is the inside view: Marmalade mid-meow in the doorway in profile, the soaked little grey lump revealed on the mat — the story&rsquo;s hinge. <b>S06-B</b> is the outside view: the reaching paw through the rain, seen from the porch. Both clean passes — Jon&rsquo;s pick." },
+  { code: "S07", kind: "Spread", tag: "Spread — S07 · Pages 13–14", takes: ["s07-a.jpg"], name: "To the Bathtub!",
+    cap: "<b>Spread 7 &middot; Pages 13&ndash;14</b> — the rescue dash: Marmalade carries the tiny soaked Misses by the scruff, full gallop through the rain toward the warm house. A clean, strong pass — no flags." },
+  { code: "S08", kind: "Spread", tag: "Spread — S08 · Pages 15–16", takes: ["s08-a.jpg"], name: "Marmie&rsquo;s Misses",
+    cap: "<b>Spread 8 &middot; Pages 15&ndash;16</b> — safe at last: the two cats curled together by the hearth, Misses asleep against his chest. A clean, strong pass — likely a favorite." },
+  { code: "S09", kind: "Spread", tag: "Spread — S09 · Pages 17–18", takes: ["s09-a.jpg"], name: "Now a Matriarch",
+    cap: "<b>Spread 9 &middot; Pages 17&ndash;18</b> — the matriarch: Misses kneading her closet nest, queen of her corner. One note: her ghost striping reads stronger here than her recipe&rsquo;s &lsquo;faint&rsquo; — on the refine list." },
+  { code: "S10", kind: "Spread", tag: "Spread — S10 · Pages 19–20", takes: ["s10-a.jpg"], name: "A Son!",
+    cap: "<b>Spread 10 &middot; Pages 19&ndash;20</b> — the peek into the closet nest: newborn Friday&rsquo;s quilt markings already reading — some white, some grey, and orange. A clean, strong pass." },
+  { code: "S11", kind: "Spread", tag: "Spread — S11 · Pages 21–22", takes: ["s11-a.jpg", "s11-b.jpg"], tlabels: ["S11-A", "S11-B"], name: "A Quilt of Colors",
+    cap: "<b>Spread 11 &middot; Pages 21&ndash;22</b> — the quilt kitten at play. <b>S11-A</b> is the pouncing study with his parents watching — Friday&rsquo;s face grazes the seam band&rsquo;s right edge. <b>S11-B</b> is the leap: airborne at the left, face clear of the seam, his parents grouped at the right — the print-safer composition. Trinity&rsquo;s pick: <b>B</b>." },
+  { code: "S12", kind: "Spread", tag: "Spread — S12 · Pages 23–24", takes: ["s12-a.jpg", "s12-b.jpg"], tlabels: ["S12-A", "S12-B"], name: "Named Friday",
+    cap: "<b>Spread 12 &middot; Pages 23&ndash;24</b> — the naming day. <b>S12-A</b> is the family portrait: Carol kneeling with the cats, Grover beside her — Carol&rsquo;s likeness is at its softest here, the first fix on the refine list. <b>S12-B</b> puts the cats in front with the couple smaller behind a big calm wall — Carol still soft, but less prominent. Trinity&rsquo;s pick: <b>B</b>." },
+  { code: "S13", kind: "Spread", tag: "Spread — S13 · Pages 25–26", takes: ["s13-a.jpg"], name: "Misses Disappears",
+    cap: "<b>Spread 13 &middot; Pages 25&ndash;26</b> — the search at dusk: lantern light, worried faces, and Misses nowhere to be found. One flag: Grover reads young here — on the refine list." },
+  { code: "S14", kind: "Spread", tag: "Spread — S14 · Pages 27–28", takes: ["s14-a.jpg"], name: "Friday&rsquo;s Pop",
+    cap: "<b>Spread 14 &middot; Pages 27&ndash;28</b> — Friday&rsquo;s Pop: the grown kitten and his father under a moonlit window. A clean, strong pass — the bookend to Spread 8." },
+  { code: "S15", kind: "Spread", tag: "Spread — S15 · Pages 29–30", takes: ["s15-a.jpg", "s15-b.jpg"], tlabels: ["S15-A", "S15-B"], name: "Our Great Delight",
+    cap: "<b>Spread 15 &middot; Pages 29&ndash;30</b> — the finale at sunrise. <b>S15-A</b> is the intimate take: the three cats paw to paw, with the biggest, cleanest text room of the book. <b>S15-B</b> is the whole-farm vista, Carol and Grover witnessing from the doorway. A pure taste call — Jon&rsquo;s pick." }
+];
+
+/* ---------- Places + Background cards ---------- */
+var FLAT = SPREADS.concat([BG]);
+var bgWrap = document.getElementById("bgWrap");
+FLAT.forEach(function (p, i) {
   var card = document.createElement("section");
   card.className = "card";
   var h = document.createElement("h2");
-  h.innerHTML = s.title + ' <span class="pg">&middot; ' + s.pages + "</span>";
-  var sp = buildSpread(s, true);
+  h.innerHTML = (p.code ? '<span class="code">' + p.code + "</span>" : "") + p.name;
+  var sp = buildPlate(p, true, false);
   sp.addEventListener("click", function () { openLb(i); });
   var cap = document.createElement("p");
-  cap.className = "cap"; cap.innerHTML = s.cap;
+  cap.className = "cap"; cap.innerHTML = p.cap;
   var tag = document.createElement("span");
-  tag.className = "tag"; tag.textContent = "Preview — in the flipbook";
-  card.appendChild(h); card.appendChild(sp); card.appendChild(cap); card.appendChild(tag);
-  main.appendChild(card);
+  tag.className = "tag"; tag.textContent = p.tag || (p.code ? (p.kind + " plate — " + p.code) : p.kind);
+  card.appendChild(h); card.appendChild(sp);
+  if (p.takes && p.takes.length > 1) card.appendChild(takeSwitcher(p, sp.querySelector("img")));
+  card.appendChild(cap); card.appendChild(tag);
+  var host = p.kind === "Spread" ? document.getElementById("pgroup-spreads") : bgWrap;
+  host.appendChild(card);
 });
 
-/* ---------- Lightbox ---------- */
+/* ---------- Cast flip cards ---------- */
+var grid = document.getElementById("castGrid");
+CAST.forEach(function (c) {
+  var card = document.createElement("div");
+  card.className = "flipcard";
+  var plain = c.name.replace(/&rsquo;/g, "’").replace(/&amp;/g, "&");
+  var inner = document.createElement("div");
+  inner.className = "flipinner";
+  inner.setAttribute("tabindex", "0");
+  inner.setAttribute("role", "button");
+  inner.setAttribute("aria-label", plain + " — showing the portrait. Tap to see the full body.");
+  inner.innerHTML =
+    '<div class="face face-front">' +
+      '<img class="main" src="' + IMG + c.slug + '-front.jpg" alt="' + plain + ' — portrait" draggable="false">' +
+      BADGE +
+    "</div>" +
+    '<div class="face face-back">' +
+      '<img class="fill" src="' + IMG + c.slug + '-back.jpg" alt="" aria-hidden="true" draggable="false">' +
+      '<img class="sharp" src="' + IMG + c.slug + '-back.jpg" alt="' + plain + ' — full body" draggable="false">' +
+      BADGE +
+    "</div>";
+  var flipped = false;
+  function toggle() {
+    flipped = !flipped;
+    inner.classList.toggle("flipped", flipped);
+    inner.setAttribute("aria-label", plain + (flipped ?
+      " — showing the full body. Tap to see the portrait." :
+      " — showing the portrait. Tap to see the full body."));
+  }
+  inner.addEventListener("click", toggle);
+  inner.addEventListener("keydown", function (e) {
+    if (e.key === "Enter" || e.key === " ") { e.preventDefault(); toggle(); }
+  });
+  var nm = document.createElement("div");
+  nm.className = "fname"; nm.innerHTML = c.name;
+  var cp = document.createElement("p");
+  cp.className = "fcap"; cp.innerHTML = c.cap;
+  card.appendChild(inner); card.appendChild(nm); card.appendChild(cp);
+  grid.appendChild(card);
+});
+
+/* ---------- Draft artwork deck ----------
+   The showcase's Places deck, ported: Lois's fifteen Draft 1 illustrations
+   as a sideways flip-through under the cast. Tapping the active slide opens
+   the lightbox on the draft walk; tapping a neighbor turns to it. */
+var draftStage = document.getElementById("draftStage");
+var draftCount = document.getElementById("draftCount");
+var draftSlides = [];
+DRAFT.forEach(function (p, i) {
+  var fig = document.createElement("figure");
+  fig.className = "pdeck-slide";
+  fig.innerHTML =
+    '<img src="' + IMG + p.img + '" alt="' + p.alt + '" draggable="false"' +
+    (i > 1 ? ' loading="lazy"' : "") +
+    ' style="aspect-ratio:' + p.ar + '">' +
+    "<figcaption>" +
+      '<span class="pname"><span class="pcode">' + p.code + "</span>" + p.name + "</span>" +
+      '<span class="pblurb">' + p.cap + "</span>" +
+    "</figcaption>";
+  draftStage.insertBefore(fig, document.getElementById("draftPrev"));
+  draftSlides.push(fig);
+});
+var dCur = 0;
+function draftFit() {
+  var c = draftSlides[dCur];
+  if (c) draftStage.style.height = (c.offsetHeight + 30) + "px";
+}
+function draftRender() {
+  var n = draftSlides.length;
+  draftSlides.forEach(function (s, i) {
+    var off = ((i - dCur) % n + n) % n;
+    if (off > n / 2) off -= n;
+    s.classList.toggle("is-center", off === 0);
+    s.classList.toggle("is-prev", off === -1);
+    s.classList.toggle("is-next", off === 1);
+    s.setAttribute("aria-hidden", off === 0 ? "false" : "true");
+  });
+  draftCount.textContent = (dCur + 1) + " / " + n;
+  requestAnimationFrame(draftFit);
+}
+function draftGo(d) { var n = draftSlides.length; dCur = ((dCur + d) % n + n) % n; draftRender(); }
+document.getElementById("draftNext").addEventListener("click", function () { draftGo(1); });
+document.getElementById("draftPrev").addEventListener("click", function () { draftGo(-1); });
+document.getElementById("draftDeck").addEventListener("keydown", function (e) {
+  if (e.key === "ArrowRight") { e.preventDefault(); draftGo(1); }
+  else if (e.key === "ArrowLeft") { e.preventDefault(); draftGo(-1); }
+});
+var dDrag = null;
+draftStage.addEventListener("pointerdown", function (e) {
+  if (e.target.closest(".deck-arrow")) { dDrag = null; return; }
+  dDrag = { x: e.clientX, y: e.clientY, t: Date.now() };
+});
+draftStage.addEventListener("pointerup", function (e) {
+  if (!dDrag) return;
+  var dx = e.clientX - dDrag.x, dy = e.clientY - dDrag.y, dt = Date.now() - dDrag.t;
+  dDrag = null;
+  if (dx <= -40) { draftGo(1); return; }
+  if (dx >= 40) { draftGo(-1); return; }
+  if (Math.abs(dx) < 10 && Math.abs(dy) < 10 && dt < 500) {
+    var cr = draftSlides[dCur].getBoundingClientRect();
+    if (e.clientX >= cr.left && e.clientX <= cr.right) openDraftLb(dCur);
+    else if (e.clientX < cr.left) draftGo(-1);
+    else draftGo(1);
+  }
+});
+draftStage.addEventListener("pointercancel", function () { dDrag = null; });
+draftSlides.forEach(function (s) {
+  s.querySelector("img").addEventListener("load", draftFit);
+});
+window.addEventListener("resize", draftFit);
+draftRender();
+
+/* ---------- Lightbox (flat plates: the spreads + the extras sheet;
+   the draft deck walks the same box on its own list) ---------- */
 var lb = document.getElementById("lb"), lbCap = document.getElementById("lbCap"),
     lbCount = document.getElementById("lbCount"),
     lbPrev = document.getElementById("lbPrev"), lbNext = document.getElementById("lbNext"),
     seamBtn = document.getElementById("seamBtn"), luluBtn = document.getElementById("luluBtn"),
-    cur = 0;
+    cur = 0, lbList = FLAT, lbNoun = "Plate";
 
-function openLb(i) {
+function openLb(i) { openLbIn(FLAT, "Plate", i); }
+function openDraftLb(i) { openLbIn(DRAFT, "Illustration", i); }
+function openLbIn(list, noun, i) {
+  lbList = list; lbNoun = noun;
   cur = i;
   renderLb();
   lb.classList.add("open");
   document.body.style.overflow = "hidden";
+  document.documentElement.style.overflow = "hidden";
   lb.scrollTop = 0;
 }
 function renderLb() {
-  var s = SPREADS[cur];
+  var p = lbList[cur];
   var inner = lb.querySelector(".inner");
-  var fresh = buildSpread(s, true);
+  var fresh = buildPlate(p, !p.plain, !p.plain);
   fresh.id = "lbSpread";
   var old = document.getElementById("lbSpread");
   inner.replaceChild(fresh, old);
-  lbCap.innerHTML = "<b>" + s.title + " · " + s.pages + "</b> — " + s.cap.replace(/<\/?b>/g, "");
-  lbCount.textContent = "Spread " + (cur + 1) + " of " + SPREADS.length;
+  lbCap.innerHTML = "<b>" + (p.code ? p.code + " · " : "") + p.name + "</b> — " + p.cap.replace(/<\/?b>/g, "");
+  lbCount.textContent = lbNoun + " " + (cur + 1) + " of " + lbList.length;
   lbPrev.disabled = cur === 0;
-  lbNext.disabled = cur === SPREADS.length - 1;
-  seamBtn.style.display = s.imgs.length > 1 ? "" : "none";
+  lbNext.disabled = cur === lbList.length - 1;
+  paintLbTake();
 }
 function stepLb(d) {
   var n = cur + d;
-  if (n < 0 || n >= SPREADS.length) return;
+  if (n < 0 || n >= lbList.length) return;
   cur = n; renderLb(); lb.scrollTop = 0;
 }
-function closeLb() { lb.classList.remove("open"); document.body.style.overflow = ""; }
+function closeLb() { lb.classList.remove("open"); document.body.style.overflow = ""; document.documentElement.style.overflow = ""; }
 
 lbPrev.addEventListener("click", function () { stepLb(-1); });
 lbNext.addEventListener("click", function () { stepLb(1); });
+
+/* ---------- Lightbox take stepper — same pill system as the cards:
+   steps the open plate through its takes and syncs the card behind it. ---------- */
+var lbTakeRow = document.getElementById("lbTakeRow"),
+    lbTakeChip = document.getElementById("lbTakeChip"),
+    lbTakeCount = document.getElementById("lbTakeCount");
+function paintLbTake() {
+  var p = lbList[cur];
+  if (!p || !p.takes || p.takes.length < 2) { lbTakeRow.hidden = true; return; }
+  lbTakeRow.hidden = false;
+  lbTakeChip.textContent = takeLabel(p);
+  lbTakeChip.classList.toggle("gold", (p.take || 0) === 0);
+  lbTakeCount.textContent = ((p.take || 0) + 1) + " of " + p.takes.length;
+}
+function stepLbTake(d) {
+  var p = lbList[cur];
+  if (!p || !p.takes || p.takes.length < 2) return;
+  var n = p.takes.length;
+  p.take = (((p.take || 0) + d) % n + n) % n;
+  if (p._syncTake) p._syncTake();
+  renderLb();
+}
+document.getElementById("lbTakePrev").addEventListener("click", function () { stepLbTake(-1); });
+document.getElementById("lbTakeNext").addEventListener("click", function () { stepLbTake(1); });
 document.getElementById("lbClose").addEventListener("click", closeLb);
 lb.addEventListener("click", function (e) { if (e.target === lb) closeLb(); });
 document.addEventListener("keydown", function (e) {
@@ -474,8 +994,9 @@ document.addEventListener("keydown", function (e) {
   if (e.key === "ArrowRight") stepLb(1);
 });
 
-/* ---------- Settings — one state for the page, the sheet, and the lightbox ---------- */
-var SET_KEY = "marmalade-spreads-v2-settings";
+/* ---------- Settings — one state for the page, the sheet, and the lightbox.
+   Same storage key as V1, so Lois's settings carry across versions. ---------- */
+var SET_KEY = "marmalade-spreads-settings";
 var settings = { lulu: false, seam: false, caps: true };
 try {
   var saved = JSON.parse(localStorage.getItem(SET_KEY) || "null");
@@ -493,9 +1014,9 @@ function applySettings() {
     b.setAttribute("aria-pressed", on ? "true" : "false");
   });
   luluBtn.setAttribute("aria-pressed", settings.lulu ? "true" : "false");
-  luluBtn.textContent = settings.lulu ? "Hide Lulu guide" : "Show Lulu guide";
+  luluBtn.setAttribute("aria-label", settings.lulu ? "Hide Lulu guide" : "Show Lulu guide");
   seamBtn.setAttribute("aria-pressed", settings.seam ? "true" : "false");
-  seamBtn.textContent = settings.seam ? "Hide seam guide" : "Show seam guide";
+  seamBtn.setAttribute("aria-label", settings.seam ? "Hide seam guide" : "Show seam guide");
   try { localStorage.setItem(SET_KEY, JSON.stringify(settings)); } catch (e) {}
 }
 function setSetting(key, on) { settings[key] = !!on; applySettings(); }
@@ -521,12 +1042,21 @@ window.addEventListener("scroll", function () {
   toTop.classList.toggle("show", window.scrollY > 600);
 }, { passive: true });
 toTop.addEventListener("click", function () {
-  window.scrollTo({ top: 0, behavior: "smooth" });
+  window.scrollTo({ top: 0, behavior: "auto" });
 });
 
 document.getElementById("menuBtn").addEventListener("click", openDrawer);
 document.getElementById("drawerClose").addEventListener("click", closeDrawer);
 scrim.addEventListener("click", closeDrawer);
+drawer.querySelectorAll(".dnav").forEach(function (link) {
+  link.addEventListener("click", function (e) {
+    var target = document.querySelector(link.getAttribute("href"));
+    if (!target) return;
+    e.preventDefault();
+    closeDrawer();
+    target.scrollIntoView({ behavior: "auto", block: "start" });
+  });
+});
 applySettings();
 </script>
 </body>
