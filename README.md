@@ -18,8 +18,8 @@
 ## What's inside
 
 - **Showcase** (`index.html`) — the story, the cast (Marmalade, Marmie's Misses, Friday), the production roadmap, and the bookshelf links.
-- **Spread review V1** (`spread-options-v1.html`) — the review scaffold. Rev. 1 maps the poem to 15 spreads (pages 1–30); spread art joins here as it is approved.
-- **Bookshelf / 3D flipbook** (`flipbook/`) — BookVizion flipbook preview: cover, about page, and cast portraits as they lock.
+- **Spread review** (`spread-options-v2.html`) — V2 carries Lois's Rev. 1 mockup images for all 15 spreads (pages 1–30), labeled placeholder-only. V1 (the starter scaffold) stays frozen and reachable from the version switcher.
+- **Bookshelf / 3D flipbook** (`flipbook/`) — BookVizion flipbook. Current edition: **MOCKUP-1** — all 15 spreads composed from Lois's Rev. 1 images + the poem text (placeholder images, never style authority). Front/back covers are plates until the GPT mockup covers land.
 - **Docs** (`docs/STORY-VERSIONS.md`) — the story version tracker. Print numbers live in `PRINT-SPECS.md`.
 
 ## Status
