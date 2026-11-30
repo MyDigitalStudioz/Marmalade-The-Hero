@@ -13,7 +13,7 @@
 
 **Live preview:** https://mydigitalstudioz.github.io/Marmalade-The-Hero/
 
-![Marmalade — The Hero showcase](media/hero.jpg)
+![Marmalade — The Hero showcase](media/showcase.jpg?v=202611292125)
 
 ## What's inside
 
