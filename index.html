@@ -79,6 +79,11 @@
   .cast-card .cap{padding:16px 20px 18px}
   .cast-card h3{font-size:17px;font-weight:800;margin-bottom:4px}
   .cast-card p{font-size:14px;color:var(--muted)}
+  button.btn{display:inline-block;margin-top:14px;padding:11px 18px;min-height:44px;border-radius:10px;border:1px solid rgba(227,179,65,.6);
+        color:var(--gold);font-weight:700;font-size:14.5px;background:rgba(227,179,65,.08);cursor:pointer;font-family:inherit}
+  button.btn:hover{background:rgba(227,179,65,.16)}
+  .fb-wrap{border-top:1px solid var(--line)}
+  .fb-wrap img{width:100%;display:block;aspect-ratio:auto}
   .board{margin-top:16px;background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
   .board img{width:100%;display:block}
   .board .cap{padding:14px 20px 16px;display:flex;flex-wrap:wrap;gap:8px;align-items:baseline;justify-content:space-between}
@@ -183,26 +188,32 @@
     <div class="cast-grid">
       <div class="cast-card">
         <img src="media/cast/cast-a.jpg" alt="Marmalade — canonical portrait, locked Nov 29">
-        <div class="cap"><h3>Marmalade</h3><p>Canonical portrait — locked Nov 29. The hero: orange like a tiger, like a pumpkin; charming, playful, and bright.</p></div>
+        <div class="cap"><h3>Marmalade</h3><p>Canonical portrait — locked Nov 29. The hero: orange like a tiger, like a pumpkin; charming, playful, and bright.</p><button type="button" class="btn fb-toggle" aria-expanded="false" aria-controls="fb-marmalade">Show full body</button></div>
+        <div class="fb-wrap" id="fb-marmalade" hidden><img loading="lazy" src="media/cast/cast-a-body.jpg" alt="Marmalade, full body — big longhaired orange-and-white cat, white ruff and plumed tail"></div>
       </div>
       <div class="cast-card">
         <img src="media/cast/cast-b-v2.jpg" alt="Marmie's Misses — canonical portrait, locked Nov 29">
-        <div class="cap"><h3>Marmie&rsquo;s Misses</h3><p>Canonical portrait — locked Nov 29. Designed from Lois&rsquo;s Rev. 1 art (she&rsquo;s a story cat, no photo); her notes may refine her.</p></div>
+        <div class="cap"><h3>Marmie&rsquo;s Misses</h3><p>Canonical portrait — locked Nov 29. Designed from Lois&rsquo;s Rev. 1 art (she&rsquo;s a story cat, no photo); her notes may refine her.</p><button type="button" class="btn fb-toggle" aria-expanded="false" aria-controls="fb-misses">Show full body</button></div>
+        <div class="fb-wrap" id="fb-misses" hidden><img loading="lazy" src="media/cast/cast-b-body.jpg" alt="Marmie's Misses, full body — petite blue-grey longhair curled on her side, tail wrapped along her body"></div>
       </div>
       <div class="cast-card">
         <img src="media/cast/carol-portrait.jpg" alt="Carol — canonical portrait, locked Nov 29">
-        <div class="cap"><h3>Carol — The Author</h3><p>Canonical portrait — locked Nov 29. The poet herself, in the story&rsquo;s own outfit: the green sweater and jeans from Lois&rsquo;s Rev. 1 scenes.</p></div>
+        <div class="cap"><h3>Carol — The Author</h3><p>Canonical portrait — locked Nov 29. The poet herself, in the story&rsquo;s own outfit: the green sweater and jeans from Lois&rsquo;s Rev. 1 scenes.</p><button type="button" class="btn fb-toggle" aria-expanded="false" aria-controls="fb-carol">Show full body</button></div>
+        <div class="fb-wrap" id="fb-carol" hidden><img loading="lazy" src="media/cast/carol-fullbody.jpg" alt="Carol, full body — sage-green knit sweater, blue jeans and dark flats, hands in pockets"></div>
       </div>
     </div>
   </section>
 
   <section>
     <div class="mono sec-label">Character Boards</div>
-    <h2>The character storyboards</h2>
+    <h2>The 3D character storyboards</h2>
     <p class="lede">Each lead gets a full character board — portraits, expressions, outfits, colors, and key traits on one sheet. These boards are the law of the land for the illustrators: if it isn't on the board, it doesn't go in the book.</p>
+    <button type="button" class="btn" id="boardsToggle" aria-expanded="false" aria-controls="boardsWrap">Show character boards</button>
+    <div id="boardsWrap" hidden>
     <div class="board">
       <img src="media/boards/board-a.jpg" alt="Marmalade — character board, locked Nov 29">
       <div class="cap"><h3>Marmalade — Character Board</h3><p>Locked Nov 29 — built from his canonical portrait on the Harlow grid; palette sampled from his own art</p></div>
+    </div>
     </div>
   </section>
 
@@ -279,6 +290,23 @@
   }, { passive: true });
   toTop.addEventListener("click", function () {
     window.scrollTo({ top: 0, behavior: "smooth" });
+  });
+  var boardsToggle = document.getElementById("boardsToggle"), boardsWrap = document.getElementById("boardsWrap");
+  boardsToggle.addEventListener("click", function () {
+    var open = boardsWrap.hidden;
+    boardsWrap.hidden = !open;
+    boardsToggle.setAttribute("aria-expanded", String(open));
+    boardsToggle.textContent = open ? "Hide character boards" : "Show character boards";
+  });
+  var fbToggles = document.querySelectorAll(".fb-toggle");
+  fbToggles.forEach(function (btn) {
+    var wrap = document.getElementById(btn.getAttribute("aria-controls"));
+    btn.addEventListener("click", function () {
+      var open = wrap.hidden;
+      wrap.hidden = !open;
+      btn.setAttribute("aria-expanded", String(open));
+      btn.textContent = open ? btn.textContent.replace(/^Show/, "Hide") : btn.textContent.replace(/^Hide/, "Show");
+    });
   });
 })();
 </script>
