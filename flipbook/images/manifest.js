@@ -1,7 +1,7 @@
 var BOOK = {
  "title": "Marmalade — The Hero",
  "version": "MOCKUP-1",
- "source": "MOCKUP edition — Lois's Rev. 1 paragraph images (placeholder only, never style authority) composed with the Rev. 1 poem text. Front/back covers are plates until the GPT covers land.",
+ "source": "MOCKUP edition — Lois's Rev. 1 paragraph images (placeholder only, never style authority) composed with the Rev. 1 poem text. Front and back covers are Jon's GPT mockup covers (landed 2026-11-29) — mockup only, not final cover art.",
  "structured": true,
  "notForPrint": "PREVIEW",
  "pages": [
