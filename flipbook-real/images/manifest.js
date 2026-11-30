@@ -1,7 +1,7 @@
 var BOOK = {
  "title": "Marmalade — The Hero — The Real Book",
- "version": "REAL-0.1",
- "source": "IN PRODUCTION — the real illustrated edition: locked real spreads, added as they are made. Starts with Spread 1 — Meet Marmalade (LOCKED, Nov 30); grows spread by spread as each one locks. Front and back covers are Jon's GPT mockup covers for now — they will be replaced by real cover art.",
+ "version": "REAL-1.0",
+ "source": "IN PRODUCTION — the real illustrated edition, complete first pass (Nov 30, overnight): all 15 spreads illustrated with the locked cast. Spreads 1-2 are Jon-locked keepers; Spreads 3-15 are Trinity's overnight takes (A takes), awaiting Jon's review — alternates live on Spread Review V2. Poem text is typeset into each spread's text room (mock typesetting — final type is set at print build). Front and back covers are Jon's GPT mockup covers for now.",
  "structured": true,
  "notForPrint": "PREVIEW",
  "pages": [
@@ -9,6 +9,21 @@ var BOOK = {
   "images/02-flyleaf.jpg",
   "images/03-title.jpg",
   "images/r01.jpg",
+  "images/r02.jpg",
+  "images/r03.jpg",
+  "images/r04.jpg",
+  "images/r05.jpg",
+  "images/r06.jpg",
+  "images/r07.jpg",
+  "images/r08.jpg",
+  "images/r09.jpg",
+  "images/r10.jpg",
+  "images/r11.jpg",
+  "images/r12.jpg",
+  "images/r13.jpg",
+  "images/r14.jpg",
+  "images/r15.jpg",
+  "images/02-flyleaf.jpg",
   "images/09-back-gpt.jpg"
  ],
  "roles": [
@@ -16,6 +31,21 @@ var BOOK = {
   "flyleaf",
   "title page",
   "Spread 1 — Meet Marmalade (LOCKED)",
+  "Spread 2 — Boundless Appetite (LOCKED)",
+  "Spread 3 — King of His Domaine",
+  "Spread 4 — Whiskers A-Twitching",
+  "Spread 5 — Scratch at the Door",
+  "Spread 6 — The Lump of Grey",
+  "Spread 7 — To the Bathtub!",
+  "Spread 8 — Marmie's Misses",
+  "Spread 9 — Now a Matriarch",
+  "Spread 10 — A Son!",
+  "Spread 11 — A Quilt of Colors",
+  "Spread 12 — Named Friday",
+  "Spread 13 — Misses Disappears",
+  "Spread 14 — Friday's Pop",
+  "Spread 15 — Our Great Delight",
+  "flyleaf",
   "back cover"
  ]
 };
