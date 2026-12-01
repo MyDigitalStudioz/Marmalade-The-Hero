@@ -456,7 +456,7 @@ html{scrollbar-color:#4d4d4d #101010}
   <div class="sechead" id="spreadsHead">
     <div class="kicker">The Spreads</div>
     <h2>The book, page by page</h2>
-    <p class="sub">Our spreads, in story order, as they come together. Each card steps through its takes with the arrows &mdash; <b>the first take is the current one</b> (the gold chip; it&rsquo;s the take in the Real Book, locked where marked). Lois&rsquo;s Rev. 1 drafts live in her own deck at the bottom of the page. Tap a spread to see it big &mdash; the seam guide in the big view marks the center fold.</p>
+    <p class="sub">Our spreads, in story order, as they come together. Each card steps through its takes with the arrows &mdash; <b>the first take is the current one</b> (the gold chip; it&rsquo;s the take in the Real Book, locked where marked). Lois&rsquo;s Rev. 1 drafts and the new cover candidates live in their own decks at the bottom of the page. Tap a spread to see it big &mdash; the seam guide in the big view marks the center fold.</p>
   </div>
   <main id="spreads"><div class="pgroup pgroup-spreads" id="pgroup-spreads"><h3 class="pgroup-h">Story spreads</h3></div></main>
 
@@ -473,6 +473,20 @@ html{scrollbar-color:#4d4d4d #101010}
     <p class="sub">One sheet of background guests for the party spread. People only &mdash; Jon ruled no animal extras (Nov 29).</p>
   </div>
   <div id="bgWrap"></div>
+
+  <div class="sechead" id="coverHead">
+    <div class="kicker">Covers</div>
+    <h2>Cover Candidates</h2>
+    <p class="sub">Six new cover paintings Jon brought in on Dec 1 &mdash; three fronts, three backs, made as matched sets. Flip through them, or tap one to see it big. Trinity&rsquo;s verified pick: <b>Front A</b> with <b>Back A</b> &mdash; the storm set.</p>
+  </div>
+  <div class="pdeck" id="coverDeck" tabindex="0" role="group" aria-roledescription="carousel" aria-label="Flip through the cover candidates">
+    <div class="pdeck-stage" id="coverStage">
+      <button type="button" class="deck-arrow deck-prev" id="coverPrev" aria-label="Previous cover">&lsaquo;</button>
+      <button type="button" class="deck-arrow deck-next" id="coverNext" aria-label="Next cover">&rsaquo;</button>
+    </div>
+    <div class="deck-bar"><span class="deck-count" id="coverCount" aria-live="polite">1 / 6</span></div>
+    <p class="deck-taphint">Swipe or tap the arrows to flip &middot; tap a picture to see it big</p>
+  </div>
 
   <div class="sechead" id="draftHead">
     <div class="kicker">Reference</div>
@@ -521,6 +535,7 @@ html{scrollbar-color:#4d4d4d #101010}
     <a class="dlink dnav" href="#spreadsHead">The Spreads</a>
     <a class="dlink dnav" href="#castHead">The Cast</a>
     <a class="dlink dnav" href="#bgHead">Background Cast</a>
+    <a class="dlink dnav" href="#coverHead">Cover Candidates</a>
     <a class="dlink dnav" href="#draftHead">Lois&rsquo;s Rev. 1 Drafts</a>
   </nav>
   <div class="dsec">Version</div>
@@ -590,6 +605,30 @@ var IMG = "review-assets/v2/";
 
 var BG = { code: "", kind: "Extras sheet", takes: ["background-cast.jpg", "background-cast-geoff2.jpg"], tlabels: ["Crowd A", "Crowd B"], name: "The Party Crowd",
   cap: "<b>The extras sheet</b> — seven background guests for crowd scenes, the crowd in Spread 2: the red-haired boy with the cupcake, the woman in lavender, the older woman in deep green, the bearded man in rust-brown, the woman in teal, the laughing man in red plaid, and the woman in coral. Background only — a half-step softer than the named cast, and never resembling Carol or Grover. <b>Take B</b> (added Nov 30, Jon&rsquo;s option): Geoff &mdash; Carol &amp; Grover&rsquo;s son, Jon&rsquo;s cousin &mdash; stands in the tall guest&rsquo;s slot, in that guest&rsquo;s own party clothes. The original sheet and recipe stay exactly as locked; B is an option, not a replacement. B was re-done Nov 30 with Geoff&rsquo;s signature smirk (Lois&rsquo;s note: he never has a real full smile); the laughing version is archived, not deleted." };
+/* COVERS — Jon's six Dec 1 cover candidates: three fronts, three backs,
+   made as matched sets (storm / sunrise / orchard night). Originals banked
+   in the project at mockup/covers/gpt2-*.jpg. */
+var COVERS = [
+  { code: "FRONT A", img: "cover-front-a.jpg", plain: true, ar: "1206/1206", name: "The Storm — Front",
+    alt: "Front cover candidate A — Marmalade and Friday on wet porch steps in the rain, under a lantern",
+    cap: "<b>Front A &middot; The Storm</b> — Marmalade and Friday on the wet porch steps, the lantern lit, rain over the farm and the moon behind cloud. <b>Trinity&rsquo;s verified pick</b>: the gold title is glyph-clean and never touches him, and he is fully canonical — saddle, blaze, ruff, amber eyes. Pairs with Back A." },
+  { code: "FRONT B", img: "cover-front-b.jpg", plain: true, ar: "1206/1206", name: "Sunrise — Front",
+    alt: "Front cover candidate B — Friday leaping over stepping stones at sunrise, Marmalade watching",
+    cap: "<b>Front B &middot; Sunrise</b> — Friday mid-leap over the stepping stones, Marmalade watching from the step, the purple-and-green title set. The joyful one. Pairs with Back B." },
+  { code: "FRONT C", img: "cover-front-c.jpg", plain: true, ar: "1206/1206", name: "Orchard Night — Front",
+    alt: "Front cover candidate C — Marmalade and Friday paw to paw on a stone wall under apple trees at night",
+    cap: "<b>Front C &middot; Orchard Night</b> — paw to paw on the stone wall under the apple trees, fireflies and a crescent moon. The tender one. Pairs with Back C." },
+  { code: "BACK A", img: "cover-back-a.jpg", plain: true, ar: "1206/1206", name: "The Rain Window — Back",
+    alt: "Back cover candidate A — Marmalade curled around Friday in a basket while rain falls outside the window",
+    cap: "<b>Back A &middot; The Rain Window</b> — the basket by the window while the storm blows outside, the oil lamp lit. The blurb is glyph-verified word for word. <b>Trinity&rsquo;s pick</b> to pair with Front A — storm outside on the front, safe inside on the back." },
+  { code: "BACK B", img: "cover-back-b.jpg", plain: true, ar: "1206/1206", name: "Sunrise Window — Back",
+    alt: "Back cover candidate B — Marmalade and Friday asleep in the basket at sunrise",
+    cap: "<b>Back B &middot; Sunrise Window</b> — the same basket at first light, Friday asleep against him, lavender on the sill. Pairs with Front B." },
+  { code: "BACK C", img: "cover-back-c.jpg", plain: true, ar: "1206/1206", name: "The Arched Window — Back",
+    alt: "Back cover candidate C — Marmalade and Friday in the basket under an arched night window, star blanket",
+    cap: "<b>Back C &middot; The Arched Window</b> — the basket under the arch on a star-spangled blanket, crescent moon over the orchard. Pairs with Front C." },
+];
+
 /* DRAFT — Lois's fifteen Draft 1 illustrations, in manuscript (story)
    order: her original placeholder art, the same images the mockup books
    are built with, kept here as a quick reference. Scene names and notes
@@ -916,6 +955,75 @@ draftSlides.forEach(function (s) {
 window.addEventListener("resize", draftFit);
 draftRender();
 
+/* ---------- Cover candidates deck ----------
+   The same flip-through as Lois's deck, on its own list. */
+var coverStage = document.getElementById("coverStage");
+var coverCount = document.getElementById("coverCount");
+var coverSlides = [];
+COVERS.forEach(function (p, i) {
+  var fig = document.createElement("figure");
+  fig.className = "pdeck-slide";
+  fig.innerHTML =
+    '<img src="' + IMG + p.img + '" alt="' + p.alt + '" draggable="false"' +
+    (i > 1 ? ' loading="lazy"' : "") +
+    ' style="aspect-ratio:' + p.ar + '">' +
+    "<figcaption>" +
+      '<span class="pname"><span class="pcode">' + p.code + "</span>" + p.name + "</span>" +
+      '<span class="pblurb">' + p.cap + "</span>" +
+    "</figcaption>";
+  coverStage.insertBefore(fig, document.getElementById("coverPrev"));
+  coverSlides.push(fig);
+});
+var covCur = 0;
+function coverFit() {
+  var c = coverSlides[covCur];
+  if (c) coverStage.style.height = (c.offsetHeight + 30) + "px";
+}
+function coverRender() {
+  var n = coverSlides.length;
+  coverSlides.forEach(function (s, i) {
+    var off = ((i - covCur) % n + n) % n;
+    if (off > n / 2) off -= n;
+    s.classList.toggle("is-center", off === 0);
+    s.classList.toggle("is-prev", off === -1);
+    s.classList.toggle("is-next", off === 1);
+    s.setAttribute("aria-hidden", off === 0 ? "false" : "true");
+  });
+  coverCount.textContent = (covCur + 1) + " / " + n;
+  requestAnimationFrame(coverFit);
+}
+function coverGo(d) { var n = coverSlides.length; covCur = ((covCur + d) % n + n) % n; coverRender(); }
+document.getElementById("coverNext").addEventListener("click", function () { coverGo(1); });
+document.getElementById("coverPrev").addEventListener("click", function () { coverGo(-1); });
+document.getElementById("coverDeck").addEventListener("keydown", function (e) {
+  if (e.key === "ArrowRight") { e.preventDefault(); coverGo(1); }
+  else if (e.key === "ArrowLeft") { e.preventDefault(); coverGo(-1); }
+});
+var covDrag = null;
+coverStage.addEventListener("pointerdown", function (e) {
+  if (e.target.closest(".deck-arrow")) { covDrag = null; return; }
+  covDrag = { x: e.clientX, y: e.clientY, t: Date.now() };
+});
+coverStage.addEventListener("pointerup", function (e) {
+  if (!covDrag) return;
+  var dx = e.clientX - covDrag.x, dy = e.clientY - covDrag.y, dt = Date.now() - covDrag.t;
+  covDrag = null;
+  if (dx <= -40) { coverGo(1); return; }
+  if (dx >= 40) { coverGo(-1); return; }
+  if (Math.abs(dx) < 10 && Math.abs(dy) < 10 && dt < 500) {
+    var cr = coverSlides[covCur].getBoundingClientRect();
+    if (e.clientX >= cr.left && e.clientX <= cr.right) openCoverLb(covCur);
+    else if (e.clientX < cr.left) coverGo(-1);
+    else coverGo(1);
+  }
+});
+coverStage.addEventListener("pointercancel", function () { covDrag = null; });
+coverSlides.forEach(function (s) {
+  s.querySelector("img").addEventListener("load", coverFit);
+});
+window.addEventListener("resize", coverFit);
+coverRender();
+
 /* ---------- Lightbox (flat plates: the spreads + the extras sheet;
    the draft deck walks the same box on its own list) ---------- */
 var lb = document.getElementById("lb"), lbCap = document.getElementById("lbCap"),
@@ -926,6 +1034,7 @@ var lb = document.getElementById("lb"), lbCap = document.getElementById("lbCap")
 
 function openLb(i) { openLbIn(FLAT, "Plate", i); }
 function openDraftLb(i) { openLbIn(DRAFT, "Illustration", i); }
+function openCoverLb(i) { openLbIn(COVERS, "Cover", i); }
 function openLbIn(list, noun, i) {
   lbList = list; lbNoun = noun;
   cur = i;
