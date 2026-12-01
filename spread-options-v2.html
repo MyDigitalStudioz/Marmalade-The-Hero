@@ -81,6 +81,9 @@
   .spread.wide .page{width:100%;}
   .cap{color:var(--muted); font-size:15px; line-height:1.5; margin-top:12px;}
   .cap b{color:var(--ink);}
+.card .cap.clamped{display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden;}
+.capmore{display:block;background:none;border:none;color:#d9a441;font:inherit;font-size:13.5px;font-weight:600;padding:7px 0 0;cursor:pointer;-webkit-tap-highlight-color:transparent;}
+body.hide-caps .capmore{display:none;}
   .card > .tag{margin-top:10px;}
   .tag{
     display:inline-block; font-size:12px; font-weight:700; letter-spacing:.05em;
@@ -1167,6 +1170,26 @@ drawer.querySelectorAll(".dnav").forEach(function (link) {
   });
 });
 applySettings();
+</script>
+<script>
+(function(){
+  document.querySelectorAll('.card .cap').forEach(function(cap){
+    cap.classList.add('clamped');
+    var b = document.createElement('button');
+    b.type = 'button'; b.className = 'capmore'; b.textContent = 'More \u25BE';
+    b.setAttribute('aria-expanded','false');
+    b.addEventListener('click', function(){
+      var open = !cap.classList.contains('clamped');
+      cap.classList.toggle('clamped', open);
+      b.textContent = open ? 'More \u25BE' : 'Less \u25B4';
+      b.setAttribute('aria-expanded', String(!open));
+    });
+    cap.after(b);
+    requestAnimationFrame(function(){
+      if (cap.scrollHeight <= cap.clientHeight + 2) { b.style.display = 'none'; cap.classList.remove('clamped'); }
+    });
+  });
+})();
 </script>
 </body>
 </html>
