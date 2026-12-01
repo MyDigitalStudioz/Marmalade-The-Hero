@@ -82,6 +82,7 @@
   .cap{color:var(--muted); font-size:15px; line-height:1.5; margin-top:12px;}
   .cap b{color:var(--ink);}
 .card .cap.clamped{display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden;}
+#lb .cap.clamped{display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden;}
 .capmore{display:block;background:none;border:none;color:#d9a441;font:inherit;font-size:13.5px;font-weight:600;padding:7px 0 0;cursor:pointer;-webkit-tap-highlight-color:transparent;}
 body.hide-caps .capmore{display:none;}
   .card > .tag{margin-top:10px;}
@@ -1189,6 +1190,29 @@ applySettings();
       if (cap.scrollHeight <= cap.clientHeight + 2) { b.style.display = 'none'; cap.classList.remove('clamped'); }
     });
   });
+  var lbCapEl = document.getElementById('lbCap');
+  if (lbCapEl) {
+    var lcap = lbCapEl.parentElement;
+    var lbtn = document.createElement('button');
+    lbtn.type = 'button'; lbtn.className = 'capmore'; lbtn.textContent = 'More ▾';
+    lbtn.setAttribute('aria-expanded','false');
+    lbtn.addEventListener('click', function(){
+      var open = !lcap.classList.contains('clamped');
+      lcap.classList.toggle('clamped', open);
+      lbtn.textContent = open ? 'More ▾' : 'Less ▴';
+      lbtn.setAttribute('aria-expanded', String(!open));
+    });
+    lcap.after(lbtn);
+    var fitLb = function(){
+      lcap.classList.add('clamped');
+      lbtn.textContent = 'More ▾'; lbtn.setAttribute('aria-expanded','false'); lbtn.style.display = '';
+      requestAnimationFrame(function(){
+        if (lcap.scrollHeight <= lcap.clientHeight + 2) { lbtn.style.display = 'none'; lcap.classList.remove('clamped'); }
+      });
+    };
+    new MutationObserver(fitLb).observe(lbCapEl, { childList: true, characterData: true, subtree: true });
+    fitLb();
+  }
 })();
 </script>
 </body>
