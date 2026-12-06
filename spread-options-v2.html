@@ -411,7 +411,7 @@ body.hide-caps .capmore{display:none;}
   }
   .dlink.dnav{padding:10px 14px; font-size:15px; font-weight:500;
     background:rgba(255,255,255,.02); border-color:rgba(255,255,255,.08); color:rgba(243,239,230,.88);}
-  #spreadsHead, #castHead, #bgHead, #coverHead, #flyHead, #draftHead{scroll-margin-top:84px;}
+  #spreadsHead, #castHead, #bgHead, #coverHead, #flyHead, #endHead, #draftHead{scroll-margin-top:84px;}
   .drawer select{flex:none; width:100%;}
   .dnote{color:var(--muted); font-size:13px; line-height:1.5; margin-top:14px;}
   .setrow{
@@ -495,7 +495,7 @@ html{scrollbar-color:#4d4d4d #101010}
   <div class="sechead" id="flyHead">
     <div class="kicker">Flyleaf &middot; Page 2</div>
     <h2>The Opening Plate</h2>
-    <p class="sub">The faint watercolor plate on page 2 &mdash; the first thing seen when the book opens. <b>Flyleaf A</b> is the plate in the book now. The other eleven are Jon&rsquo;s options, painted from his own photographs of the farm in the same faint wash. Flip through them, or tap one to see it big &mdash; say the letter and Trinity swaps it into page 2 of both books.</p>
+    <p class="sub">The faint watercolor plate on page 2 &mdash; the first thing seen when the book opens. <b>Flyleaf D</b> is the plate in the book now. The other eleven are Jon&rsquo;s options, painted from his own photographs of the farm in the same faint wash. Flip through them, or tap one to see it big &mdash; say the letter and Trinity swaps it into page 2 of both books.</p>
   </div>
   <div class="pdeck" id="flyDeck" tabindex="0" role="group" aria-roledescription="carousel" aria-label="Flip through the flyleaf options">
     <div class="pdeck-stage" id="flyStage">
@@ -503,6 +503,20 @@ html{scrollbar-color:#4d4d4d #101010}
       <button type="button" class="deck-arrow deck-next" id="flyNext" aria-label="Next flyleaf">&rsaquo;</button>
     </div>
     <div class="deck-bar"><span class="deck-count" id="flyCount" aria-live="polite">1 / 12</span></div>
+    <p class="deck-taphint">Swipe or tap the arrows to flip &middot; tap a picture to see it big</p>
+  </div>
+
+  <div class="sechead" id="endHead">
+    <div class="kicker">End Plate &middot; The Author&rsquo;s Note</div>
+    <h2>The End Plate</h2>
+    <p class="sub">The closing spread &mdash; Carol&rsquo;s &ldquo;A Note from the Author&rdquo; beside the sleeping cats. The current design sets the note over <b>Flyleaf L</b>, tone-matched to the cats&rsquo; page so the spread reads as one; the earlier versions stay here for comparison. The opening plates live in their own section above &mdash; front and end, kept separate.</p>
+  </div>
+  <div class="pdeck" id="endDeck" tabindex="0" role="group" aria-roledescription="carousel" aria-label="Flip through the end plate versions">
+    <div class="pdeck-stage" id="endStage">
+      <button type="button" class="deck-arrow deck-prev" id="endPrev" aria-label="Previous end plate">&lsaquo;</button>
+      <button type="button" class="deck-arrow deck-next" id="endNext" aria-label="Next end plate">&rsaquo;</button>
+    </div>
+    <div class="deck-bar"><span class="deck-count" id="endCount" aria-live="polite">1 / 3</span></div>
     <p class="deck-taphint">Swipe or tap the arrows to flip &middot; tap a picture to see it big</p>
   </div>
 
@@ -555,6 +569,7 @@ html{scrollbar-color:#4d4d4d #101010}
     <a class="dlink dnav" href="#bgHead">Background Cast</a>
     <a class="dlink dnav" href="#coverHead">Cover Candidates</a>
     <a class="dlink dnav" href="#flyHead">The Flyleaf &mdash; Page 2</a>
+    <a class="dlink dnav" href="#endHead">The End Plate &mdash; Author&rsquo;s Note</a>
     <a class="dlink dnav" href="#draftHead">Lois&rsquo;s Rev. 1 Drafts</a>
   </nav>
   <div class="dsec">Version</div>
@@ -722,11 +737,24 @@ var FLYLEAF = [
     cap: "<b>Flyleaf K \u00b7 The House from the Drive</b> \u2014 <b>OPTION (Jon, Dec 5)</b>, from Jon\u2019s photographs in the same faint wash: the house as you arrive at it \u2014 up the gravel drive, the tall pine standing guard at the left, the porch tucked among the bushes. The arrival view \u2014 the first sight of the farm, which is what a first page is." },
   { code: "FLYLEAF L", img: "flyleaf-l.jpg", plain: true, ar: "1206/1206", name: "The Stone Wall, Wide \u2014 Flyleaf option",
     alt: "Flyleaf option L, Jon's render \u2014 the stone wall and hydrangeas low in the frame in faint watercolor, with a wide open pale sky above",
-    cap: "<b>Flyleaf L \u00b7 The Stone Wall, Wide</b> \u2014 <b>OPTION (Jon, Dec 5) \u2014 and now the background of the author end note (Jon, Dec 6)</b>, Lois&rsquo;s ending-plate lean from her Part 2 notes., a wider, quieter framing of the wall from Flyleaf C, in the same faint wash: the stones and blue hydrangeas sit low and the top two-thirds of the plate is open pale light. Of all twelve plates, this one leaves the most room for print text \u2014 if the flyleaf ever carries the copyright page, this is the natural home for it." },
+    cap: "<b>Flyleaf L \u00b7 The Stone Wall, Wide</b> \u2014 <b>OPTION (Jon, Dec 5) \u2014 and now the background of the author end note (Jon, Dec 6)</b>, Lois&rsquo;s ending-plate lean from her Part 2 notes. A wider, quieter framing of the wall from Flyleaf C, in the same faint wash: the stones and blue hydrangeas sit low and the top two-thirds of the plate is open pale light. Of all twelve plates, this one leaves the most room for print text \u2014 if the flyleaf ever carries the copyright page, this is the natural home for it." },
 
 
 
 
+];
+
+/* ENDPLATE \u2014 the closing spread (the author\u2019s note): current design first. */
+var ENDPLATE = [
+  { code: "END A", img: "endplate-a.jpg", plain: true, ar: "1774/887", name: "The Author\u2019s Note on Flyleaf L, Tone-Matched \u2014 End Plate (IN BOOK)",
+    alt: "The end plate in the book \u2014 Carol's author note set over the tone-matched Flyleaf L stone wall plate, Marmalade curled around the sleeping Friday at right",
+    cap: "<b>End A \u00b7 The Author&rsquo;s Note on Flyleaf L, Tone-Matched</b> \u2014 <b>IN THE BOOK (Jon, Dec 6)</b>: Carol&rsquo;s closing note set over Flyleaf L \u2014 the stone wall and hydrangeas \u2014 with the plate re-toned to the right-hand page&rsquo;s cream (its sky measured 253/237/203 against the page&rsquo;s own cream) so the spread reads as one. The right page \u2014 Marmalade curled around Friday \u2014 is the original, untouched." },
+  { code: "END B", img: "endplate-b.jpg", plain: true, ar: "1774/887", name: "The Author\u2019s Note on Flyleaf L \u2014 End Plate",
+    alt: "The first Flyleaf L end plate \u2014 the author note over the original L plate, warmer and more golden than the right-hand page",
+    cap: "<b>End B \u00b7 The Author&rsquo;s Note on Flyleaf L</b> \u2014 the first L version (Dec 6), kept for comparison: the same design before the tone match. L&rsquo;s gold cast sat warmer than the right page&rsquo;s cream \u2014 the mismatch Jon spotted, fixed in End A." },
+  { code: "END C", img: "endplate-c.jpg", plain: true, ar: "1774/887", name: "The Author\u2019s Note, Cream \u2014 End Plate (ORIGINAL)",
+    alt: "The original end plate \u2014 Carol's author note on plain cream beside the sleeping cats",
+    cap: "<b>End C \u00b7 The Author&rsquo;s Note, Cream</b> \u2014 the original end note: Carol&rsquo;s words on plain cream, the cats at right. The book&rsquo;s closing spread until Dec 6, and the fallback if the L design is ever retired." }
 ];
 
 /* DRAFT — Lois's fifteen Draft 1 illustrations, in manuscript (story)
@@ -1195,6 +1223,75 @@ flySlides.forEach(function (s) {
 window.addEventListener("resize", flyFit);
 flyRender();
 
+/* ---------- End plate deck ----------
+   The same flip-through, on the closing-spread list. */
+var endStage = document.getElementById("endStage");
+var endCount = document.getElementById("endCount");
+var endSlides = [];
+ENDPLATE.forEach(function (p, i) {
+  var fig = document.createElement("figure");
+  fig.className = "pdeck-slide";
+  fig.innerHTML =
+    '<img src="' + IMG + p.img + '" alt="' + p.alt + '" draggable="false"' +
+    (i > 1 ? ' loading="lazy"' : "") +
+    ' style="aspect-ratio:' + p.ar + '">' +
+    "<figcaption>" +
+      '<span class="pname"><span class="pcode">' + p.code + "</span>" + p.name + "</span>" +
+      '<span class="pblurb">' + p.cap + "</span>" +
+    "</figcaption>";
+  endStage.insertBefore(fig, document.getElementById("endPrev"));
+  endSlides.push(fig);
+});
+var endCur = 0;
+function endFit() {
+  var c = endSlides[endCur];
+  if (c) endStage.style.height = (c.offsetHeight + 30) + "px";
+}
+function endRender() {
+  var n = endSlides.length;
+  endSlides.forEach(function (s, i) {
+    var off = ((i - endCur) % n + n) % n;
+    if (off > n / 2) off -= n;
+    s.classList.toggle("is-center", off === 0);
+    s.classList.toggle("is-prev", off === -1);
+    s.classList.toggle("is-next", off === 1);
+    s.setAttribute("aria-hidden", off === 0 ? "false" : "true");
+  });
+  endCount.textContent = (endCur + 1) + " / " + n;
+  requestAnimationFrame(endFit);
+}
+function endGo(d) { var n = endSlides.length; endCur = ((endCur + d) % n + n) % n; endRender(); }
+document.getElementById("endNext").addEventListener("click", function () { endGo(1); });
+document.getElementById("endPrev").addEventListener("click", function () { endGo(-1); });
+document.getElementById("endDeck").addEventListener("keydown", function (e) {
+  if (e.key === "ArrowRight") { e.preventDefault(); endGo(1); }
+  else if (e.key === "ArrowLeft") { e.preventDefault(); endGo(-1); }
+});
+var endDrag = null;
+endStage.addEventListener("pointerdown", function (e) {
+  if (e.target.closest(".deck-arrow")) { endDrag = null; return; }
+  endDrag = { x: e.clientX, y: e.clientY, t: Date.now() };
+});
+endStage.addEventListener("pointerup", function (e) {
+  if (!endDrag) return;
+  var dx = e.clientX - endDrag.x, dy = e.clientY - endDrag.y, dt = Date.now() - endDrag.t;
+  endDrag = null;
+  if (dx <= -40) { endGo(1); return; }
+  if (dx >= 40) { endGo(-1); return; }
+  if (Math.abs(dx) < 10 && Math.abs(dy) < 10 && dt < 500) {
+    var cr = endSlides[endCur].getBoundingClientRect();
+    if (e.clientX >= cr.left && e.clientX <= cr.right) openEndLb(endCur);
+    else if (e.clientX < cr.left) endGo(-1);
+    else endGo(1);
+  }
+});
+endStage.addEventListener("pointercancel", function () { endDrag = null; });
+endSlides.forEach(function (s) {
+  s.querySelector("img").addEventListener("load", endFit);
+});
+window.addEventListener("resize", endFit);
+endRender();
+
 /* ---------- Lightbox (flat plates: the spreads + the extras sheet;
    the draft deck walks the same box on its own list) ---------- */
 var lb = document.getElementById("lb"), lbCap = document.getElementById("lbCap"),
@@ -1207,6 +1304,7 @@ function openLb(i) { openLbIn(FLAT, "Plate", i); }
 function openDraftLb(i) { openLbIn(DRAFT, "Illustration", i); }
 function openCoverLb(i) { openLbIn(COVERS, "Cover", i); }
 function openFlyLb(i) { openLbIn(FLYLEAF, "Flyleaf", i); }
+function openEndLb(i) { openLbIn(ENDPLATE, "End plate", i); }
 function openLbIn(list, noun, i) {
   lbList = list; lbNoun = noun;
   cur = i;
