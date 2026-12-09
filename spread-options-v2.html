@@ -509,7 +509,7 @@ html{scrollbar-color:#4d4d4d #101010}
   <div class="sechead" id="endHead">
     <div class="kicker">End Plate &middot; The Author&rsquo;s Note</div>
     <h2>The End Plate</h2>
-    <p class="sub">The closing spread &mdash; Carol&rsquo;s &ldquo;A Note from the Author&rdquo; beside the sleeping cats. The current design sets the note over <b>Flyleaf L</b>, tone-matched to the cats&rsquo; page so the spread reads as one; the earlier versions stay here for comparison. The opening plates live in their own section above &mdash; front and end, kept separate.</p>
+    <p class="sub">The closing spread &mdash; &ldquo;A Note from the Author&rdquo; beside the sleeping cats. The current design (<b>End D</b>) sets Lois&rsquo;s final Dec-8 note, in Chip&rsquo;s layout, over the stone-wall plate; the earlier versions stay here for comparison. The opening plates live in their own section above &mdash; front and end, kept separate.</p>
   </div>
   <div class="pdeck" id="endDeck" tabindex="0" role="group" aria-roledescription="carousel" aria-label="Flip through the end plate versions">
     <div class="pdeck-stage" id="endStage">
@@ -673,6 +673,12 @@ var COVERS = [
   { code: "TITLE", img: "title-treatment-gold.jpg", plain: true, ar: "1206/520", name: "Title Treatment — Gold Lettering",
     alt: "The Marmalade The Hero title treatment — gold storybook lettering with stars and a swash underline, on white",
     cap: "<b>Title treatment &middot; Gold lettering</b> — the standalone &ldquo;Marmalade The Hero&rdquo; lockup (Jon&rsquo;s ChatGPT art, sent Dec 5): the gold storybook script with its star sparkles and swash underline, banked as its own asset for the print build, the title page, and anywhere the book&rsquo;s name needs to sit on its own. Glyph-clean: Marmalade / The Hero." },
+  { code: "OPENING GOLD", img: "title-chip.jpg", plain: true, ar: "1254/1254", name: "Marmalade \u2013 The Hero \u2014 Opening Page (IN BOOK)",
+    alt: "The book's opening page \u2014 Chip's layout of Lois's final intro text beside Marmalade on the cream plate, with paw prints",
+    cap: "<b>Opening Page \u00b7 Lois\u2019s Final Intro</b> \u2014 <b>SOLE LOCKED GOLD \u00b7 IN THE BOOK (Jon, Dec 8)</b>: Lois\u2019s final Dec-8 introduction \u2014 the hero-dogs opening and the Connecticut farm \u2014 in Chip\u2019s centered layout on the cream plate, Marmalade at the right with his paw prints. Trinity word-checked the master against Lois\u2019s document before the swap. The matching text-free plate is banked for live type at print." },
+  { code: "OPENING PREV", img: "title-page-prev.jpg", plain: true, ar: "1254/1254", name: "Opening Page \u2014 Dec-2 Intro (Previous)",
+    alt: "The previous opening page \u2014 the Dec-2 introduction text beside Marmalade on the cream plate",
+    cap: "<b>Opening Page \u00b7 Dec-2 Intro (Previous)</b> \u2014 the opening page the book carried until Dec 8: the shorter Dec-2 introduction. Kept viewable as the alternate; its text is superseded by Lois\u2019s final Dec-8 intro on the gold above." },
   { code: "FRONT F", img: "cover-front-f.jpg", plain: true, ar: "1206/1206", name: "Orchard Night, Paw Touch (Standing) — Front",
     alt: "Front cover F, Jon's ChatGPT render — Marmalade bowing his head to Friday, who stands to reach his paw, orchard night",
     cap: "<b>Front F &middot; Orchard Night, Paw Touch (Standing)</b> — Jon&rsquo;s first ChatGPT pass at the same brief (Dec 5): Friday standing to meet him, his head bowed deeper — the warmer moment. <b>Kept as the alternate at Jon&rsquo;s call</b> when Front G was locked; the backup front cover." },
@@ -746,9 +752,12 @@ var FLYLEAF = [
 
 /* ENDPLATE \u2014 the closing spread (the author\u2019s note): current design first. */
 var ENDPLATE = [
-  { code: "END A", img: "endplate-a.jpg", plain: true, ar: "1774/887", name: "The Author\u2019s Note on Flyleaf L, Tone-Matched \u2014 End Plate (IN BOOK)",
+  { code: "END D", img: "endplate-d.jpg", plain: true, ar: "1774/887", name: "The Author\u2019s Note, Lois\u2019s Final Text \u2014 End Plate (IN BOOK)",
+    alt: "The end plate in the book \u2014 Lois's final author note (Dec 8) in Chip's layout over the stone-wall plate with the stronger lower wash, Marmalade curled around the sleeping Friday at right",
+    cap: "<b>End D \u00b7 The Author\u2019s Note, Lois\u2019s Final Text</b> \u2014 <b>SOLE LOCKED GOLD \u00b7 IN THE BOOK (Jon, Dec 8)</b>: Lois\u2019s final Dec-8 author note \u2014 the farm telling, the poem-contest line, and her thanks to Lois Farrell and Jon Joseph \u2014 in Chip\u2019s centered layout over the stone-wall plate (stronger lower wash). Trinity word-checked the master against Lois\u2019s document before the swap. The right page \u2014 Marmalade curled around Friday \u2014 is untouched. The matching text-free plate is banked for live type at print." },
+  { code: "END A", img: "endplate-a.jpg", plain: true, ar: "1774/887", name: "The Author\u2019s Note on Flyleaf L, Tone-Matched \u2014 End Plate",
     alt: "The end plate in the book \u2014 Carol's author note set over the tone-matched Flyleaf L stone wall plate, Marmalade curled around the sleeping Friday at right",
-    cap: "<b>End A \u00b7 The Author&rsquo;s Note on Flyleaf L, Tone-Matched</b> \u2014 <b>IN THE BOOK (Jon, Dec 6)</b>: Carol&rsquo;s closing note set over Flyleaf L \u2014 the stone wall and hydrangeas \u2014 with the plate re-toned to the right-hand page&rsquo;s cream (its sky measured 253/237/203 against the page&rsquo;s own cream) so the spread reads as one. The right page \u2014 Marmalade curled around Friday \u2014 is the original, untouched." },
+    cap: "<b>End A \u00b7 The Author&rsquo;s Note on Flyleaf L, Tone-Matched</b> \u2014 <b>Was the book&rsquo;s end plate Dec 6&ndash;8</b> \u2014 superseded by End D, which carries Lois&rsquo;s final text; this version sets the earlier Dec-2 note over Flyleaf L \u2014 the stone wall and hydrangeas \u2014 with the plate re-toned to the right-hand page&rsquo;s cream (its sky measured 253/237/203 against the page&rsquo;s own cream) so the spread reads as one. The right page \u2014 Marmalade curled around Friday \u2014 is the original, untouched." },
   { code: "END B", img: "endplate-b.jpg", plain: true, ar: "1774/887", name: "The Author\u2019s Note on Flyleaf L \u2014 End Plate",
     alt: "The first Flyleaf L end plate \u2014 the author note over the original L plate, warmer and more golden than the right-hand page",
     cap: "<b>End B \u00b7 The Author&rsquo;s Note on Flyleaf L</b> \u2014 the first L version (Dec 6), kept for comparison: the same design before the tone match. L&rsquo;s gold cast sat warmer than the right page&rsquo;s cream \u2014 the mismatch Jon spotted, fixed in End A." },
